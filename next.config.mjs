@@ -3,6 +3,7 @@ const nextConfig = {
   output: 'export',
   trailingSlash: true,
   basePath: '/Gamerkie-Brain-Arena',
+  assetPrefix: '/Gamerkie-Brain-Arena',
   images: {
     unoptimized: true,
   },
