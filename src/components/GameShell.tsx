@@ -53,7 +53,7 @@ export function GameShell({ game, guide }: GameShellProps) {
 
   const relatedGames = GAMES_REGISTRY.filter(
     (g) => g.category === game.category && g.slug !== game.slug
-  ).slice(0, 4);
+  ).slice(0, 6);
 
   return (
     <div className="container game-page">
@@ -67,8 +67,8 @@ export function GameShell({ game, guide }: GameShellProps) {
 
       <div className="game-top-bar">
         <div className="game-title-wrap">
-          <div className="game-icon-box" style={{ borderColor: `${game.accent}55` }}>
-            <GameIcon slug={game.slug} color={game.accent} />
+          <div className="game-icon-box" style={{ borderColor: `${game.accent}66` }}>
+            <GameIcon slug={game.slug} variant="thumb" priority />
           </div>
           <div>
             <h1>{game.title}</h1>
@@ -184,20 +184,16 @@ export function GameShell({ game, guide }: GameShellProps) {
 
       <section className="related-section">
         <h2>More {game.categoryLabel} Games</h2>
-        <div className="games-grid compact">
+        <div className="arcade-grid grid-3x3">
           {relatedGames.map((rel) => (
-            <Link key={rel.slug} href={`/games/${rel.slug}`} className="game-card">
-              <div className="card-head">
-                <div className="game-icon-box" style={{ borderColor: `${rel.accent}55` }}>
-                  <GameIcon slug={rel.slug} color={rel.accent} />
-                </div>
-                <span className="card-diff">{rel.difficulty}</span>
+            <Link key={rel.slug} href={`/games/${rel.slug}`} className="arcade-card" title={rel.title}>
+              <div className="game-cover-wrap">
+                <GameIcon slug={rel.slug} variant="cover" />
               </div>
-              <h3>{rel.title}</h3>
-              <p>{rel.tagline}</p>
-              <span className="play-cta" style={{ color: rel.accent }}>
-                Play Now →
-              </span>
+              <div className="arcade-card-meta">
+                <h3>{rel.title}</h3>
+                <span>{rel.categoryLabel}</span>
+              </div>
             </Link>
           ))}
         </div>

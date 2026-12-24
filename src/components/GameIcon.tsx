@@ -6,22 +6,26 @@ const BASE_PATH = '/Gamerkie-Brain-Arena';
 // Agar aap khud ke .png ya .webp logos upload karein to sirf yahan 'png' ya 'webp' likh dein
 const LOGO_EXT = 'svg';
 
-export function GameIcon({ slug }: { slug: string; color?: string }) {
+interface GameIconProps {
+  slug: string;
+  color?: string;
+  variant?: 'cover' | 'thumb';
+  priority?: boolean;
+}
+
+export function GameIcon({ slug, variant = 'thumb', priority = false }: GameIconProps) {
+  const isCover = variant === 'cover';
+  const label = `${slug.replace(/-/g, ' ')} game logo`;
+
   return (
     <img
       src={`${BASE_PATH}/logos/${slug}.${LOGO_EXT}`}
-      alt={`${slug.replace(/-/g, ' ')} logo`}
-      width={46}
-      height={46}
-      loading="lazy"
+      alt={label}
+      width={isCover ? 512 : 52}
+      height={isCover ? 512 : 52}
+      loading={priority ? 'eager' : 'lazy'}
       decoding="async"
-      style={{
-        width: '46px',
-        height: '46px',
-        borderRadius: '10px',
-        objectFit: 'cover',
-        display: 'block',
-      }}
+      className={isCover ? 'game-cover-img' : 'game-thumb-img'}
     />
   );
 }

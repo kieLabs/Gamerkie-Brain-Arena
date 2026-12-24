@@ -7,9 +7,12 @@ import { getBrainLevel, getDailyWorkoutSlugs, getTodayKey, loadProfile, BrainPro
 import { GameIcon } from './GameIcon';
 import { AdSlot } from './AdSlot';
 
+type GridDensity = '2x2' | '3x3' | '4x4';
+
 export function HomePortal() {
   const [category, setCategory] = useState<'all' | GameCategory>('all');
   const [search, setSearch] = useState('');
+  const [gridView, setGridView] = useState<GridDensity>('3x3');
   const [profile, setProfile] = useState<BrainProfile | null>(null);
 
   useEffect(() => {
@@ -111,7 +114,7 @@ export function HomePortal() {
               <Link key={g.slug} href={`/games/${g.slug}`} className={`daily-card ${done ? 'done' : ''}`}>
                 <span className="daily-step">Stage {i + 1} {done ? '✓' : ''}</span>
                 <div className="daily-card-row">
-                  <GameIcon slug={g.slug} color={g.accent} />
+                  <GameIcon slug={g.slug} variant="thumb" priority />
                   <div>
                     <h3>{g.title}</h3>
                     <small>{g.categoryLabel}</small>
@@ -140,39 +143,42 @@ export function HomePortal() {
             ))}
           </div>
 
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search games or skills (e.g., memory, math)..."
-            aria-label="Search brain games"
-            className="search-input"
-          />
+          <div className="catalog-right-tools">
+            <div className="view-switch" role="group" aria-label="Grid layout density">
+              {(['2x2', '3x3', '4x4'] as GridDensity[]).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  className={`view-btn ${gridView === mode ? 'active' : ''}`}
+                  onClick={() => setGridView(mode)}
+                >
+                  {mode}
+                </button>
+              ))}
+            </div>
+
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search games or skills..."
+              aria-label="Search brain games"
+              className="search-input"
+            />
+          </div>
         </div>
 
-        <div className="games-grid">
-          {filteredGames.map((game) => {
+        <div className={`arcade-grid grid-${gridView}`}>
+          {filteredGames.map((game, idx) => {
             const best = profile?.bestScores[game.slug] || 0;
             return (
-              <Link key={game.slug} href={`/games/${game.slug}`} className="game-card">
-                <div className="card-head">
-                  <div className="game-icon-box" style={{ borderColor: `${game.accent}55` }}>
-                    <GameIcon slug={game.slug} color={game.accent} />
-                  </div>
-                  <span className="card-diff">{game.difficulty}</span>
+              <Link key={game.slug} href={`/games/${game.slug}`} className="arcade-card" title={game.title}>
+                <div className="game-cover-wrap">
+                  <GameIcon slug={game.slug} variant="cover" priority={idx < 6} />
                 </div>
-                <h3>{game.title}</h3>
-                <p>{game.tagline}</p>
-                <div className="card-tags">
-                  {game.skills.slice(0, 2).map((sk) => (
-                    <span key={sk}>{sk}</span>
-                  ))}
-                </div>
-                <div className="card-foot">
-                  <span className="card-best">{best > 0 ? `Best: ${best}` : game.categoryLabel}</span>
-                  <span className="play-cta" style={{ color: game.accent }}>
-                    Play →
-                  </span>
+                <div className="arcade-card-meta">
+                  <h3>{game.title}</h3>
+                  <span>{best > 0 ? `Best: ${best}` : game.categoryLabel}</span>
                 </div>
               </Link>
             );
