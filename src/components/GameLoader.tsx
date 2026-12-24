@@ -14,6 +14,7 @@ const LoadingStage = () => (
   </div>
 );
 
+// PART 2-6 (Original 23 Games)
 const MineGridLogic = dynamic(() => import('./games/MineGridLogic'), { ssr: false, loading: LoadingStage });
 const PixelPicGrid = dynamic(() => import('./games/PixelPicGrid'), { ssr: false, loading: LoadingStage });
 const SingleStrokePath = dynamic(() => import('./games/SingleStrokePath'), { ssr: false, loading: LoadingStage });
@@ -42,6 +43,18 @@ const ColorClashReflex = dynamic(() => import('./games/ColorClashReflex'), { ssr
 const ChromaOddSpotter = dynamic(() => import('./games/ChromaOddSpotter'), { ssr: false, loading: LoadingStage });
 const TorchLabyrinthEscape = dynamic(() => import('./games/TorchLabyrinthEscape'), { ssr: false, loading: LoadingStage });
 
+// PART 7-8 (10 New Unlimited-Level Games)
+const BinaryGridLogic = dynamic(() => import('./games/BinaryGridLogic'), { ssr: false, loading: LoadingStage });
+const InequalityGridLogic = dynamic(() => import('./games/InequalityGridLogic'), { ssr: false, loading: LoadingStage });
+const CrownZoneLogic = dynamic(() => import('./games/CrownZoneLogic'), { ssr: false, loading: LoadingStage });
+const NeonCratePush = dynamic(() => import('./games/NeonCratePush'), { ssr: false, loading: LoadingStage });
+const SchulteFocusGrid = dynamic(() => import('./games/SchulteFocusGrid'), { ssr: false, loading: LoadingStage });
+const RoutePathRecall = dynamic(() => import('./games/RoutePathRecall'), { ssr: false, loading: LoadingStage });
+const ReverseEchoSequence = dynamic(() => import('./games/ReverseEchoSequence'), { ssr: false, loading: LoadingStage });
+const SpotTheShift = dynamic(() => import('./games/SpotTheShift'), { ssr: false, loading: LoadingStage });
+const CrossMathEquationGrid = dynamic(() => import('./games/CrossMathEquationGrid'), { ssr: false, loading: LoadingStage });
+const MentalShapeRotation = dynamic(() => import('./games/MentalShapeRotation'), { ssr: false, loading: LoadingStage });
+
 const GAME_COMPONENTS: Record<string, React.ComponentType<GameComponentProps>> = {
   'mine-grid-logic': MineGridLogic,
   'pixel-pic-grid': PixelPicGrid,
@@ -66,6 +79,16 @@ const GAME_COMPONENTS: Record<string, React.ComponentType<GameComponentProps>> =
   'color-clash-reflex': ColorClashReflex,
   'chroma-odd-spotter': ChromaOddSpotter,
   'torch-labyrinth-escape': TorchLabyrinthEscape,
+  'binary-grid-logic': BinaryGridLogic,
+  'inequality-grid-logic': InequalityGridLogic,
+  'crown-zone-logic': CrownZoneLogic,
+  'neon-crate-push': NeonCratePush,
+  'schulte-focus-grid': SchulteFocusGrid,
+  'route-path-recall': RoutePathRecall,
+  'reverse-echo-sequence': ReverseEchoSequence,
+  'spot-the-shift': SpotTheShift,
+  'crossmath-equation-grid': CrossMathEquationGrid,
+  'mental-shape-rotation': MentalShapeRotation,
 };
 
 export function GameLoader({ slug, onScore }: { slug: string; onScore?: (score: number, xp?: number) => void }) {
@@ -74,7 +97,7 @@ export function GameLoader({ slug, onScore }: { slug: string; onScore?: (score: 
     return (
       <div className="game-placeholder">
         <h3>Game Not Found</h3>
-        <p>Please return to the home catalog and choose one of our 23 brain games.</p>
+        <p>Please return to the home catalog and choose one of our 33 brain games.</p>
       </div>
     );
   }

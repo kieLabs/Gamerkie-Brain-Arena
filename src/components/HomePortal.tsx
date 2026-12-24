@@ -49,16 +49,16 @@ export function HomePortal() {
     <div className="container home-wrap">
       <section className="hero-banner">
         <div className="hero-text">
-          <span className="hero-eyebrow">GAMERKIE PRESENT • 23 FREE BROWSER BRAIN GAMES</span>
+          <span className="hero-eyebrow">GAMERKIE PRESENT • {GAMES_REGISTRY.length} FREE BROWSER BRAIN GAMES</span>
           <h1>Train Logic, Memory, Math &amp; Reflexes in One Smooth Arena</h1>
           <p>
-            Play 23 original, zero-lag cognitive games engineered directly for modern mobile and
-            desktop browsers. No downloads, no account barriers, and instant 60 FPS gameplay with
-            built-in Brain XP and daily streak tracking.
+            Play {GAMES_REGISTRY.length} original, zero-lag cognitive games engineered directly for
+            modern mobile and desktop browsers. No downloads, no account barriers, and instant 60 FPS
+            gameplay with built-in Brain XP and daily streak tracking.
           </p>
           <div className="hero-actions">
             <a href="#games-catalog" className="btn-primary">
-              Explore All 23 Games
+              Explore All {GAMES_REGISTRY.length} Games
             </a>
             <a href="#daily-workout" className="btn-secondary">
               Start Daily 3-Game Workout
@@ -186,7 +186,7 @@ export function HomePortal() {
         </div>
 
         {filteredGames.length === 0 && (
-          <p className="empty-state">No games matched your filter. Clear search to view all 23 games.</p>
+          <p className="empty-state">No games matched your filter. Clear search to view all {GAMES_REGISTRY.length} games.</p>
         )}
       </section>
 
