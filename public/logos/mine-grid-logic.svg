@@ -1,32 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="mine-grid-logic">
-  <defs>
-    <linearGradient id="bg-mine-grid-logic" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#172038"/>
-      <stop offset="100%" stop-color="#090d16"/>
-    </linearGradient>
-    <linearGradient id="acc-mine-grid-logic" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ef4444"/>
-      <stop offset="100%" stop-color="#f97316"/>
-    </linearGradient>
-    <radialGradient id="glow-mine-grid-logic" cx="50%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-mine-grid-logic)" stroke="url(#acc-mine-grid-logic)" stroke-width="10"/>
-  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
-  <circle cx="256" cy="256" r="196" fill="url(#glow-mine-grid-logic)"/>
-  
-      <g stroke="#ef4444" stroke-width="18" stroke-linecap="round">
-        <line x1="256" y1="92" x2="256" y2="420"/>
-        <line x1="92" y1="256" x2="420" y2="256"/>
-        <line x1="140" y1="140" x2="372" y2="372"/>
-        <line x1="372" y1="140" x2="140" y2="372"/>
-      </g>
-      <circle cx="256" cy="256" r="96" fill="#0f172a" stroke="url(#acc-mine-grid-logic)" stroke-width="18"/>
-      <circle cx="256" cy="256" r="44" fill="url(#acc-mine-grid-logic)"/>
-      <circle cx="232" cy="232" r="14" fill="#ffffff" fill-opacity="0.75"/>
-      <path d="M342 108 L402 132 L342 158 Z" fill="#f59e0b"/>
-      <line x1="342" y1="104" x2="342" y2="196" stroke="#f8fafc" stroke-width="10" stroke-linecap="round"/>
-    
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="MINE GRID LOGIC">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#2b0e18"/>
+<stop offset="100%" stop-color="#090d16"/>
+</linearGradient>
+<radialGradient id="gl" cx="50%" cy="44%" r="48%">
+<stop offset="0%" stop-color="#ef4444" stop-opacity=".42"/>
+<stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#ef4444"/>
+<stop offset="100%" stop-color="#f59e0b"/>
+</linearGradient>
+<linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#090d16" stop-opacity="0"/>
+<stop offset="55%" stop-color="#090d16" stop-opacity=".86"/>
+<stop offset="100%" stop-color="#050811" stop-opacity=".96"/>
+</linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="226" r="220" fill="url(#gl)"/>
+<g opacity=".12" stroke="#ef4444" stroke-width="1.5">
+<path d="M0 128H512M0 256H512M0 384H512M128 0V512M256 0V512M384 0V512"/>
+</g>
+<g transform="translate(86,74)">
+<rect width="340" height="278" rx="22" fill="#0f172a" stroke="#475569" stroke-width="5"/>
+<g transform="translate(18,16)" font-family="system-ui,sans-serif" font-weight="900" font-size="38" text-anchor="middle">
+<rect x="0" y="0" width="68" height="54" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2.5"/>
+<text x="34" y="40" fill="#38bdf8">1</text>
+<rect x="78" y="0" width="68" height="54" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2.5"/>
+<text x="112" y="40" fill="#4ade80">2</text>
+<rect x="156" y="0" width="68" height="54" rx="10" fill="#3b1d2e" stroke="#f59e0b" stroke-width="3"/>
+<path d="M184 12L210 23L184 34Z" fill="#ef4444"/>
+<line x1="184" y1="11" x2="184" y2="45" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/>
+<rect x="234" y="0" width="68" height="54" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2.5"/>
+<text x="268" y="40" fill="#38bdf8">1</text>
+
+<rect x="0" y="64" width="68" height="54" rx="10" fill="#334155"/>
+<rect x="78" y="64" width="68" height="54" rx="10" fill="#7f1d1d" stroke="#ef4444" stroke-width="3.5"/>
+<g stroke="#fca5a5" stroke-width="5" stroke-linecap="round">
+<line x1="112" y1="74" x2="112" y2="108"/><line x1="95" y1="91" x2="129" y2="91"/>
+<line x1="100" y1="79" x2="124" y2="103"/><line x1="124" y1="79" x2="100" y2="103"/>
+</g>
+<circle cx="112" cy="91" r="12" fill="#090d16" stroke="#ef4444" stroke-width="3"/>
+<circle cx="108" cy="87" r="3" fill="#fff"/>
+<rect x="156" y="64" width="68" height="54" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2.5"/>
+<text x="190" y="104" fill="#f87171">3</text>
+<rect x="234" y="64" width="68" height="54" rx="10" fill="#3b1d2e" stroke="#f59e0b" stroke-width="3"/>
+<path d="M262 76L288 87L262 98Z" fill="#f59e0b"/>
+<line x1="262" y1="75" x2="262" y2="109" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/>
+
+<rect x="0" y="128" width="68" height="54" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2.5"/>
+<text x="34" y="168" fill="#4ade80">2</text>
+<rect x="78" y="128" width="68" height="54" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2.5"/>
+<text x="112" y="168" fill="#f87171">3</text>
+<rect x="156" y="128" width="68" height="54" rx="10" fill="#334155"/>
+<rect x="234" y="128" width="68" height="54" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2.5"/>
+<text x="268" y="168" fill="#4ade80">2</text>
+
+<rect x="0" y="192" width="68" height="54" rx="10" fill="#334155"/>
+<rect x="78" y="192" width="68" height="54" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2.5"/>
+<text x="112" y="232" fill="#38bdf8">1</text>
+<rect x="156" y="192" width="68" height="54" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2.5"/>
+<text x="190" y="232" fill="#38bdf8">1</text>
+<rect x="234" y="192" width="68" height="54" rx="10" fill="#334155"/>
+</g>
+</g>
+<rect x="0" y="328" width="512" height="184" fill="url(#bt)"/>
+<rect x="116" y="18" width="280" height="36" rx="18" fill="#070c18" fill-opacity=".86" stroke="url(#ac)" stroke-width="2.5"/>
+<text x="256" y="42" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="18" letter-spacing="2.2" text-anchor="middle">GAMERKIE PRESENT</text>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" text-anchor="middle" stroke="#050811" stroke-linejoin="round" paint-order="stroke">
+<text x="256" y="428" font-size="50" stroke-width="12" fill="#fef08a">MINE GRID</text>
+<text x="256" y="476" font-size="44" stroke-width="11" fill="#f87171">LOGIC</text>
+</g>
+<rect x="6" y="6" width="500" height="500" rx="28" fill="none" stroke="url(#ac)" stroke-opacity=".55" stroke-width="5"/>
 </svg>

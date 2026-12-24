@@ -1,28 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="torch-labyrinth-escape">
-  <defs>
-    <linearGradient id="bg-torch-labyrinth-escape" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#172038"/>
-      <stop offset="100%" stop-color="#090d16"/>
-    </linearGradient>
-    <linearGradient id="acc-torch-labyrinth-escape" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-    <radialGradient id="glow-torch-labyrinth-escape" cx="50%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-torch-labyrinth-escape)" stroke="url(#acc-torch-labyrinth-escape)" stroke-width="10"/>
-  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
-  <circle cx="256" cy="256" r="196" fill="url(#glow-torch-labyrinth-escape)"/>
-  
-      <g fill="none" stroke="#38bdf8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="104" y="104" width="304" height="304" rx="24"/>
-        <path d="M104 206 H256 V308 H330"/>
-        <path d="M256 104 V160 M330 206 V308 M180 308 V408"/>
-      </g>
-      <circle cx="164" cy="154" r="24" fill="#fde047" stroke="#f59e0b" stroke-width="8"/>
-      <rect x="336" y="336" width="44" height="44" rx="10" fill="#22c55e"/>
-    
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="TORCH LABYRINTH">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#271705"/>
+<stop offset="100%" stop-color="#090d16"/>
+</linearGradient>
+<radialGradient id="gl" cx="50%" cy="44%" r="48%">
+<stop offset="0%" stop-color="#f59e0b" stop-opacity=".42"/>
+<stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#f59e0b"/>
+<stop offset="100%" stop-color="#38bdf8"/>
+</linearGradient>
+<linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#090d16" stop-opacity="0"/>
+<stop offset="55%" stop-color="#090d16" stop-opacity=".86"/>
+<stop offset="100%" stop-color="#050811" stop-opacity=".96"/>
+</linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="226" r="220" fill="url(#gl)"/>
+<g opacity=".12" stroke="#f59e0b" stroke-width="1.5">
+<path d="M0 128H512M0 256H512M0 384H512M128 0V512M256 0V512M384 0V512"/>
+</g>
+<g transform="translate(106,74)">
+<rect width="300" height="278" rx="22" fill="#050811" stroke="#38bdf8" stroke-width="6"/>
+<circle cx="96" cy="96" r="102" fill="#f59e0b" fill-opacity=".22"/>
+<g fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 74H134V146H226V74H300"/>
+<path d="M74 146V214H154V278"/>
+<path d="M226 146V214H262"/>
+<path d="M134 0V40"/>
+</g>
+<circle cx="42" cy="38" r="20" fill="#fef08a" stroke="#f59e0b" stroke-width="6"/>
+<rect x="236" y="222" width="44" height="40" rx="10" fill="#22c55e" stroke="#bbf7d0" stroke-width="4"/>
+</g>
+<rect x="0" y="328" width="512" height="184" fill="url(#bt)"/>
+<rect x="116" y="18" width="280" height="36" rx="18" fill="#070c18" fill-opacity=".86" stroke="url(#ac)" stroke-width="2.5"/>
+<text x="256" y="42" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="18" letter-spacing="2.2" text-anchor="middle">GAMERKIE PRESENT</text>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" text-anchor="middle" stroke="#050811" stroke-linejoin="round" paint-order="stroke">
+<text x="256" y="428" font-size="52" stroke-width="12" fill="#fde047">TORCH</text>
+<text x="256" y="476" font-size="46" stroke-width="11" fill="#38bdf8">LABYRINTH</text>
+</g>
+<rect x="6" y="6" width="500" height="500" rx="28" fill="none" stroke="url(#ac)" stroke-opacity=".55" stroke-width="5"/>
 </svg>

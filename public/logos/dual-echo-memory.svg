@@ -1,25 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="dual-echo-memory">
-  <defs>
-    <linearGradient id="bg-dual-echo-memory" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#172038"/>
-      <stop offset="100%" stop-color="#090d16"/>
-    </linearGradient>
-    <linearGradient id="acc-dual-echo-memory" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-    <radialGradient id="glow-dual-echo-memory" cx="50%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-dual-echo-memory)" stroke="url(#acc-dual-echo-memory)" stroke-width="10"/>
-  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
-  <circle cx="256" cy="256" r="196" fill="url(#glow-dual-echo-memory)"/>
-  
-      <circle cx="204" cy="256" r="108" fill="#6366f1" fill-opacity="0.28" stroke="#818cf8" stroke-width="14"/>
-      <circle cx="308" cy="256" r="108" fill="#38bdf8" fill-opacity="0.24" stroke="#38bdf8" stroke-width="14"/>
-      <text x="176" y="278" fill="#f8fafc" font-family="system-ui,sans-serif" font-weight="900" font-size="68" text-anchor="middle">N</text>
-      <text x="332" y="278" fill="#f8fafc" font-family="system-ui,sans-serif" font-weight="900" font-size="68" text-anchor="middle">2</text>
-    
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="DUAL ECHO MEMORY">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#1a1848"/>
+<stop offset="100%" stop-color="#090d16"/>
+</linearGradient>
+<radialGradient id="gl" cx="50%" cy="44%" r="48%">
+<stop offset="0%" stop-color="#6366f1" stop-opacity=".42"/>
+<stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#6366f1"/>
+<stop offset="100%" stop-color="#38bdf8"/>
+</linearGradient>
+<linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#090d16" stop-opacity="0"/>
+<stop offset="55%" stop-color="#090d16" stop-opacity=".86"/>
+<stop offset="100%" stop-color="#050811" stop-opacity=".96"/>
+</linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="226" r="220" fill="url(#gl)"/>
+<g opacity=".12" stroke="#6366f1" stroke-width="1.5">
+<path d="M0 128H512M0 256H512M0 384H512M128 0V512M256 0V512M384 0V512"/>
+</g>
+<g transform="translate(76,78)">
+<rect x="0" y="34" width="212" height="212" rx="22" fill="#0f172a" stroke="#6366f1" stroke-width="5"/>
+<g transform="translate(16,50)">
+<rect x="0" y="0" width="54" height="54" rx="10" fill="#1e293b"/><rect x="62" y="0" width="54" height="54" rx="10" fill="#6366f1" stroke="#e0e7ff" stroke-width="4"/><rect x="124" y="0" width="54" height="54" rx="10" fill="#1e293b"/>
+<rect x="0" y="62" width="54" height="54" rx="10" fill="#1e293b"/><rect x="62" y="62" width="54" height="54" rx="10" fill="#111827"/><rect x="124" y="62" width="54" height="54" rx="10" fill="#1e293b"/>
+<rect x="0" y="124" width="54" height="54" rx="10" fill="#1e293b"/><rect x="62" y="124" width="54" height="54" rx="10" fill="#1e293b"/><rect x="124" y="124" width="54" height="54" rx="10" fill="#38bdf8" fill-opacity=".4" stroke="#38bdf8" stroke-width="3"/>
+</g>
+<circle cx="294" cy="128" r="68" fill="#1e1b4b" stroke="#38bdf8" stroke-width="7"/>
+<text x="294" y="152" fill="#f8fafc" font-family="system-ui,sans-serif" font-weight="900" font-size="76" text-anchor="middle">K</text>
+<rect x="234" y="214" width="120" height="40" rx="20" fill="#6366f1"/>
+<text x="294" y="242" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="900" font-size="24" text-anchor="middle">2-BACK</text>
+</g>
+<rect x="0" y="328" width="512" height="184" fill="url(#bt)"/>
+<rect x="116" y="18" width="280" height="36" rx="18" fill="#070c18" fill-opacity=".86" stroke="url(#ac)" stroke-width="2.5"/>
+<text x="256" y="42" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="18" letter-spacing="2.2" text-anchor="middle">GAMERKIE PRESENT</text>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" text-anchor="middle" stroke="#050811" stroke-linejoin="round" paint-order="stroke">
+<text x="256" y="428" font-size="48" stroke-width="12" fill="#a5b4fc">DUAL ECHO</text>
+<text x="256" y="476" font-size="46" stroke-width="11" fill="#38bdf8">MEMORY</text>
+</g>
+<rect x="6" y="6" width="500" height="500" rx="28" fill="none" stroke="url(#ac)" stroke-opacity=".55" stroke-width="5"/>
 </svg>

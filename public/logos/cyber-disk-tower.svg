@@ -1,27 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="cyber-disk-tower">
-  <defs>
-    <linearGradient id="bg-cyber-disk-tower" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#172038"/>
-      <stop offset="100%" stop-color="#090d16"/>
-    </linearGradient>
-    <linearGradient id="acc-cyber-disk-tower" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-    <radialGradient id="glow-cyber-disk-tower" cx="50%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-cyber-disk-tower)" stroke="url(#acc-cyber-disk-tower)" stroke-width="10"/>
-  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
-  <circle cx="256" cy="256" r="196" fill="url(#glow-cyber-disk-tower)"/>
-  
-      <rect x="242" y="106" width="28" height="270" rx="14" fill="#334155"/>
-      <rect x="86" y="368" width="340" height="28" rx="14" fill="#475569"/>
-      <rect x="106" y="310" width="300" height="44" rx="22" fill="#a855f7"/>
-      <rect x="142" y="252" width="228" height="44" rx="22" fill="#ec4899"/>
-      <rect x="178" y="194" width="156" height="44" rx="22" fill="#f59e0b"/>
-      <rect x="212" y="136" width="88" height="44" rx="22" fill="#38bdf8"/>
-    
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="CYBER DISK TOWER">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#251042"/>
+<stop offset="100%" stop-color="#090d16"/>
+</linearGradient>
+<radialGradient id="gl" cx="50%" cy="44%" r="48%">
+<stop offset="0%" stop-color="#a855f7" stop-opacity=".42"/>
+<stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#a855f7"/>
+<stop offset="100%" stop-color="#38bdf8"/>
+</linearGradient>
+<linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#090d16" stop-opacity="0"/>
+<stop offset="55%" stop-color="#090d16" stop-opacity=".86"/>
+<stop offset="100%" stop-color="#050811" stop-opacity=".96"/>
+</linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="226" r="220" fill="url(#gl)"/>
+<g opacity=".12" stroke="#a855f7" stroke-width="1.5">
+<path d="M0 128H512M0 256H512M0 384H512M128 0V512M256 0V512M384 0V512"/>
+</g>
+<g transform="translate(0,10)">
+<rect x="64" y="324" width="384" height="22" rx="11" fill="#475569"/>
+<rect x="128" y="128" width="16" height="200" rx="8" fill="#334155"/>
+<rect x="248" y="128" width="16" height="200" rx="8" fill="#334155"/>
+<rect x="368" y="128" width="16" height="200" rx="8" fill="#38bdf8" fill-opacity=".65"/>
+<rect x="64" y="286" width="144" height="32" rx="16" fill="#a855f7" stroke="#f5d0fe" stroke-width="3"/>
+<rect x="82" y="246" width="108" height="32" rx="16" fill="#ec4899" stroke="#fbcfe8" stroke-width="3"/>
+<rect x="100" y="206" width="72" height="32" rx="16" fill="#f59e0b" stroke="#fef08a" stroke-width="3"/>
+<rect x="220" y="286" width="72" height="32" rx="16" fill="#22c55e" stroke="#bbf7d0" stroke-width="3"/>
+<rect x="348" y="102" width="56" height="30" rx="15" fill="#38bdf8" stroke="#ffffff" stroke-width="4"/>
+<path d="M174 164Q268 70 342 110" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>
+</g>
+<rect x="0" y="328" width="512" height="184" fill="url(#bt)"/>
+<rect x="116" y="18" width="280" height="36" rx="18" fill="#070c18" fill-opacity=".86" stroke="url(#ac)" stroke-width="2.5"/>
+<text x="256" y="42" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="18" letter-spacing="2.2" text-anchor="middle">GAMERKIE PRESENT</text>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" text-anchor="middle" stroke="#050811" stroke-linejoin="round" paint-order="stroke">
+<text x="256" y="428" font-size="48" stroke-width="12" fill="#d8b4fe">CYBER DISK</text>
+<text x="256" y="476" font-size="46" stroke-width="11" fill="#38bdf8">TOWER</text>
+</g>
+<rect x="6" y="6" width="500" height="500" rx="28" fill="none" stroke="url(#ac)" stroke-opacity=".55" stroke-width="5"/>
 </svg>

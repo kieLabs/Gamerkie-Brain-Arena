@@ -1,30 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="cage-math-grid">
-  <defs>
-    <linearGradient id="bg-cage-math-grid" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#172038"/>
-      <stop offset="100%" stop-color="#090d16"/>
-    </linearGradient>
-    <linearGradient id="acc-cage-math-grid" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#22c55e"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-    <radialGradient id="glow-cage-math-grid" cx="50%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-cage-math-grid)" stroke="url(#acc-cage-math-grid)" stroke-width="10"/>
-  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
-  <circle cx="256" cy="256" r="196" fill="url(#glow-cage-math-grid)"/>
-  
-      <rect x="104" y="104" width="304" height="304" rx="28" fill="#0f172a" stroke="url(#acc-cage-math-grid)" stroke-width="14"/>
-      <line x1="256" y1="104" x2="256" y2="408" stroke="#94a3b8" stroke-width="10"/>
-      <line x1="104" y1="256" x2="408" y2="256" stroke="#94a3b8" stroke-width="10"/>
-      <g fill="#4ade80" font-family="system-ui,sans-serif" font-weight="900" font-size="66" text-anchor="middle">
-        <text x="180" y="204">+</text>
-        <text x="332" y="204">−</text>
-        <text x="180" y="356">×</text>
-        <text x="332" y="356">÷</text>
-      </g>
-    
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="CAGE MATH GRID">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#072a18"/>
+<stop offset="100%" stop-color="#090d16"/>
+</linearGradient>
+<radialGradient id="gl" cx="50%" cy="44%" r="48%">
+<stop offset="0%" stop-color="#22c55e" stop-opacity=".42"/>
+<stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#22c55e"/>
+<stop offset="100%" stop-color="#38bdf8"/>
+</linearGradient>
+<linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#090d16" stop-opacity="0"/>
+<stop offset="55%" stop-color="#090d16" stop-opacity=".86"/>
+<stop offset="100%" stop-color="#050811" stop-opacity=".96"/>
+</linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="226" r="220" fill="url(#gl)"/>
+<g opacity=".12" stroke="#22c55e" stroke-width="1.5">
+<path d="M0 128H512M0 256H512M0 384H512M128 0V512M256 0V512M384 0V512"/>
+</g>
+<g transform="translate(110,74)" font-family="system-ui,sans-serif" font-weight="900">
+<rect width="292" height="278" rx="20" fill="#0f172a" stroke="#22c55e" stroke-width="6"/>
+<rect x="6" y="6" width="184" height="88" rx="10" fill="#22c55e" fill-opacity=".16" stroke="#86efac" stroke-width="4"/>
+<rect x="196" y="6" width="90" height="178" rx="10" fill="#38bdf8" fill-opacity=".16" stroke="#7dd3fc" stroke-width="4"/>
+<rect x="6" y="100" width="90" height="172" rx="10" fill="#f59e0b" fill-opacity=".16" stroke="#fde047" stroke-width="4"/>
+<rect x="102" y="100" width="88" height="84" rx="10" fill="#a855f7" fill-opacity=".18" stroke="#d8b4fe" stroke-width="4"/>
+<rect x="102" y="190" width="184" height="82" rx="10" fill="#ec4899" fill-opacity=".16" stroke="#f9a8d4" stroke-width="4"/>
+<g font-size="22" fill="#38bdf8">
+<text x="16" y="30">6×</text><text x="206" y="30">3−</text><text x="16" y="124">5+</text><text x="112" y="124">4</text><text x="112" y="214">2÷</text>
+</g>
+<g font-size="44" fill="#f8fafc" text-anchor="middle">
+<text x="54" y="76">2</text><text x="144" y="76">3</text><text x="241" y="76">4</text>
+<text x="54" y="168">1</text><text x="144" y="168">4</text><text x="241" y="168">1</text>
+<text x="54" y="252">4</text><text x="144" y="252">2</text><text x="241" y="252">1</text>
+</g>
+</g>
+<rect x="0" y="328" width="512" height="184" fill="url(#bt)"/>
+<rect x="116" y="18" width="280" height="36" rx="18" fill="#070c18" fill-opacity=".86" stroke="url(#ac)" stroke-width="2.5"/>
+<text x="256" y="42" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="18" letter-spacing="2.2" text-anchor="middle">GAMERKIE PRESENT</text>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" text-anchor="middle" stroke="#050811" stroke-linejoin="round" paint-order="stroke">
+<text x="256" y="428" font-size="48" stroke-width="12" fill="#86efac">CAGE MATH</text>
+<text x="256" y="476" font-size="46" stroke-width="11" fill="#f8fafc">GRID</text>
+</g>
+<rect x="6" y="6" width="500" height="500" rx="28" fill="none" stroke="url(#ac)" stroke-opacity=".55" stroke-width="5"/>
 </svg>

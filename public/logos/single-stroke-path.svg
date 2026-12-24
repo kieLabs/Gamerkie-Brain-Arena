@@ -1,33 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="single-stroke-path">
-  <defs>
-    <linearGradient id="bg-single-stroke-path" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#172038"/>
-      <stop offset="100%" stop-color="#090d16"/>
-    </linearGradient>
-    <linearGradient id="acc-single-stroke-path" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#06b6d4"/>
-      <stop offset="100%" stop-color="#3b82f6"/>
-    </linearGradient>
-    <radialGradient id="glow-single-stroke-path" cx="50%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-single-stroke-path)" stroke="url(#acc-single-stroke-path)" stroke-width="10"/>
-  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
-  <circle cx="256" cy="256" r="196" fill="url(#glow-single-stroke-path)"/>
-  
-      <g fill="none" stroke="url(#acc-single-stroke-path)" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M126 376 L126 210 L256 108 L386 210 L386 376 Z"/>
-        <path d="M126 210 L386 210 L126 376 L386 210"/>
-        <path d="M126 210 L386 376"/>
-      </g>
-      <g fill="#f8fafc" stroke="#06b6d4" stroke-width="10">
-        <circle cx="256" cy="108" r="20"/>
-        <circle cx="126" cy="210" r="20"/>
-        <circle cx="386" cy="210" r="20"/>
-        <circle cx="126" cy="376" r="20"/>
-        <circle cx="386" cy="376" r="20"/>
-      </g>
-    
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SINGLE STROKE PATH">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#08263a"/>
+<stop offset="100%" stop-color="#090d16"/>
+</linearGradient>
+<radialGradient id="gl" cx="50%" cy="44%" r="48%">
+<stop offset="0%" stop-color="#06b6d4" stop-opacity=".42"/>
+<stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#06b6d4"/>
+<stop offset="100%" stop-color="#3b82f6"/>
+</linearGradient>
+<linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#090d16" stop-opacity="0"/>
+<stop offset="55%" stop-color="#090d16" stop-opacity=".86"/>
+<stop offset="100%" stop-color="#050811" stop-opacity=".96"/>
+</linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="226" r="220" fill="url(#gl)"/>
+<g opacity=".12" stroke="#06b6d4" stroke-width="1.5">
+<path d="M0 128H512M0 256H512M0 384H512M128 0V512M256 0V512M384 0V512"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M126 334L126 196L256 96L386 196L386 334Z" stroke="#334155" stroke-width="14"/>
+<path d="M126 196L386 196M126 196L386 334M386 196L126 334" stroke="#334155" stroke-width="14"/>
+<path d="M126 334L126 196L256 96L386 196L126 196L386 334L386 196" stroke="#06b6d4" stroke-width="20" stroke-opacity=".32"/>
+<path d="M126 334L126 196L256 96L386 196L126 196L386 334L386 196" stroke="#22d3ee" stroke-width="10"/>
+<path d="M386 196L256 265" stroke="#fde047" stroke-width="10" stroke-dasharray="14 10"/>
+</g>
+<g fill="#0f172a" stroke="#22d3ee" stroke-width="8">
+<circle cx="256" cy="96" r="18"/><circle cx="126" cy="196" r="18"/><circle cx="386" cy="196" r="18"/>
+<circle cx="126" cy="334" r="18"/><circle cx="386" cy="334" r="18"/>
+</g>
+<circle cx="256" cy="265" r="22" fill="#f59e0b" stroke="#fef08a" stroke-width="6"/>
+<rect x="0" y="328" width="512" height="184" fill="url(#bt)"/>
+<rect x="116" y="18" width="280" height="36" rx="18" fill="#070c18" fill-opacity=".86" stroke="url(#ac)" stroke-width="2.5"/>
+<text x="256" y="42" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="18" letter-spacing="2.2" text-anchor="middle">GAMERKIE PRESENT</text>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" text-anchor="middle" stroke="#050811" stroke-linejoin="round" paint-order="stroke">
+<text x="256" y="428" font-size="44" stroke-width="12" fill="#67e8f9">SINGLE STROKE</text>
+<text x="256" y="476" font-size="46" stroke-width="11" fill="#f8fafc">PATH</text>
+</g>
+<rect x="6" y="6" width="500" height="500" rx="28" fill="none" stroke="url(#ac)" stroke-opacity=".55" stroke-width="5"/>
 </svg>

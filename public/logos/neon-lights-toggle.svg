@@ -1,32 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="neon-lights-toggle">
-  <defs>
-    <linearGradient id="bg-neon-lights-toggle" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#172038"/>
-      <stop offset="100%" stop-color="#090d16"/>
-    </linearGradient>
-    <linearGradient id="acc-neon-lights-toggle" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#fde047"/>
-    </linearGradient>
-    <radialGradient id="glow-neon-lights-toggle" cx="50%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-neon-lights-toggle)" stroke="url(#acc-neon-lights-toggle)" stroke-width="10"/>
-  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
-  <circle cx="256" cy="256" r="196" fill="url(#glow-neon-lights-toggle)"/>
-  
-      <g transform="translate(106,106)">
-        <rect x="0" y="0" width="88" height="88" rx="20" fill="#1e293b" stroke="#334155" stroke-width="6"/>
-        <rect x="106" y="0" width="88" height="88" rx="20" fill="url(#acc-neon-lights-toggle)"/>
-        <rect x="212" y="0" width="88" height="88" rx="20" fill="#1e293b" stroke="#334155" stroke-width="6"/>
-        <rect x="0" y="106" width="88" height="88" rx="20" fill="url(#acc-neon-lights-toggle)"/>
-        <rect x="106" y="106" width="88" height="88" rx="20" fill="#fef08a" stroke="#f59e0b" stroke-width="8"/>
-        <rect x="212" y="106" width="88" height="88" rx="20" fill="url(#acc-neon-lights-toggle)"/>
-        <rect x="0" y="212" width="88" height="88" rx="20" fill="#1e293b" stroke="#334155" stroke-width="6"/>
-        <rect x="106" y="212" width="88" height="88" rx="20" fill="url(#acc-neon-lights-toggle)"/>
-        <rect x="212" y="212" width="88" height="88" rx="20" fill="#1e293b" stroke="#334155" stroke-width="6"/>
-      </g>
-    
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="NEON LIGHTS TOGGLE">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#2b1b06"/>
+<stop offset="100%" stop-color="#090d16"/>
+</linearGradient>
+<radialGradient id="gl" cx="50%" cy="44%" r="48%">
+<stop offset="0%" stop-color="#f59e0b" stop-opacity=".42"/>
+<stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#f59e0b"/>
+<stop offset="100%" stop-color="#fde047"/>
+</linearGradient>
+<linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#090d16" stop-opacity="0"/>
+<stop offset="55%" stop-color="#090d16" stop-opacity=".86"/>
+<stop offset="100%" stop-color="#050811" stop-opacity=".96"/>
+</linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="226" r="220" fill="url(#gl)"/>
+<g opacity=".12" stroke="#f59e0b" stroke-width="1.5">
+<path d="M0 128H512M0 256H512M0 384H512M128 0V512M256 0V512M384 0V512"/>
+</g>
+<g transform="translate(116,78)">
+<rect x="-12" y="-12" width="304" height="304" rx="28" fill="#0f172a" stroke="#475569" stroke-width="4.5"/>
+<rect x="6" y="6" width="80" height="80" rx="16" fill="#1e293b" stroke="#334155" stroke-width="3"/>
+<rect x="100" y="6" width="80" height="80" rx="16" fill="#f59e0b" stroke="#fef08a" stroke-width="4"/>
+<rect x="194" y="6" width="80" height="80" rx="16" fill="#1e293b" stroke="#334155" stroke-width="3"/>
+<rect x="6" y="100" width="80" height="80" rx="16" fill="#f59e0b" stroke="#fef08a" stroke-width="4"/>
+<rect x="100" y="100" width="80" height="80" rx="16" fill="#fef08a" stroke="#ffffff" stroke-width="5"/>
+<rect x="194" y="100" width="80" height="80" rx="16" fill="#f59e0b" stroke="#fef08a" stroke-width="4"/>
+<rect x="6" y="194" width="80" height="80" rx="16" fill="#1e293b" stroke="#334155" stroke-width="3"/>
+<rect x="100" y="194" width="80" height="80" rx="16" fill="#f59e0b" stroke="#fef08a" stroke-width="4"/>
+<rect x="194" y="194" width="80" height="80" rx="16" fill="#1e293b" stroke="#334155" stroke-width="3"/>
+<circle cx="140" cy="140" r="16" fill="#f59e0b"/>
+</g>
+<rect x="0" y="328" width="512" height="184" fill="url(#bt)"/>
+<rect x="116" y="18" width="280" height="36" rx="18" fill="#070c18" fill-opacity=".86" stroke="url(#ac)" stroke-width="2.5"/>
+<text x="256" y="42" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="18" letter-spacing="2.2" text-anchor="middle">GAMERKIE PRESENT</text>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" text-anchor="middle" stroke="#050811" stroke-linejoin="round" paint-order="stroke">
+<text x="256" y="428" font-size="46" stroke-width="12" fill="#fef08a">NEON LIGHTS</text>
+<text x="256" y="476" font-size="44" stroke-width="11" fill="#fb923c">TOGGLE</text>
+</g>
+<rect x="6" y="6" width="500" height="500" rx="28" fill="none" stroke="url(#ac)" stroke-opacity=".55" stroke-width="5"/>
 </svg>
