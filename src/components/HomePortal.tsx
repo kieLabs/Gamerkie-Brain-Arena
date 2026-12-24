@@ -44,7 +44,6 @@ export function HomePortal() {
 
   return (
     <div className="container home-wrap">
-      {/* Hero */}
       <section className="hero-banner">
         <div className="hero-text">
           <span className="hero-eyebrow">GAMERKIE PRESENT • 23 FREE BROWSER BRAIN GAMES</span>
@@ -94,7 +93,6 @@ export function HomePortal() {
 
       <AdSlot slotId="HOME_TOP_BANNER" format="horizontal" />
 
-      {/* Daily Workout */}
       <section id="daily-workout" className="daily-section">
         <div className="section-head">
           <div>
@@ -125,7 +123,6 @@ export function HomePortal() {
         </div>
       </section>
 
-      {/* Catalog Filter + Grid */}
       <section id="games-catalog" className="catalog-section">
         <div className="catalog-toolbar">
           <div className="cat-tabs" role="tablist" aria-label="Filter games by category">
