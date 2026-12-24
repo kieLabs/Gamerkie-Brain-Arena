@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="color-clash-reflex">
+  <defs>
+    <linearGradient id="bg-color-clash-reflex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172038"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="acc-color-clash-reflex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <radialGradient id="glow-color-clash-reflex" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-color-clash-reflex)" stroke="url(#acc-color-clash-reflex)" stroke-width="10"/>
+  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
+  <circle cx="256" cy="256" r="196" fill="url(#glow-color-clash-reflex)"/>
+  
+      <circle cx="256" cy="186" r="82" fill="#ef4444" fill-opacity="0.72"/>
+      <circle cx="192" cy="304" r="82" fill="#22c55e" fill-opacity="0.72"/>
+      <circle cx="320" cy="304" r="82" fill="#3b82f6" fill-opacity="0.72"/>
+      <circle cx="256" cy="258" r="32" fill="#f8fafc"/>
+    
+</svg>

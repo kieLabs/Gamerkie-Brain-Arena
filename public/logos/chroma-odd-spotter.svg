@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="chroma-odd-spotter">
+  <defs>
+    <linearGradient id="bg-chroma-odd-spotter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172038"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="acc-chroma-odd-spotter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="glow-chroma-odd-spotter" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-chroma-odd-spotter)" stroke="url(#acc-chroma-odd-spotter)" stroke-width="10"/>
+  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
+  <circle cx="256" cy="256" r="196" fill="url(#glow-chroma-odd-spotter)"/>
+  
+      <g transform="translate(106,106)">
+        <rect x="0" y="0" width="136" height="136" rx="26" fill="#0891b2"/>
+        <rect x="164" y="0" width="136" height="136" rx="26" fill="#0891b2"/>
+        <rect x="0" y="164" width="136" height="136" rx="26" fill="#0891b2"/>
+        <rect x="164" y="164" width="136" height="136" rx="26" fill="#67e8f9" stroke="#ffffff" stroke-width="10"/>
+      </g>
+    
+</svg>

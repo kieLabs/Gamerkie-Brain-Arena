@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="rapid-math-sprint">
+  <defs>
+    <linearGradient id="bg-rapid-math-sprint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172038"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="acc-rapid-math-sprint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <radialGradient id="glow-rapid-math-sprint" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-rapid-math-sprint)" stroke="url(#acc-rapid-math-sprint)" stroke-width="10"/>
+  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
+  <circle cx="256" cy="256" r="196" fill="url(#glow-rapid-math-sprint)"/>
+  
+      <polygon points="282,78 136,274 244,274 214,434 376,222 266,222" fill="url(#acc-rapid-math-sprint)" stroke="#fef08a" stroke-width="10" stroke-linejoin="round"/>
+    
+</svg>

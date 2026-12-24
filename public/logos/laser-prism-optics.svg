@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="laser-prism-optics">
+  <defs>
+    <linearGradient id="bg-laser-prism-optics" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172038"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="acc-laser-prism-optics" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="glow-laser-prism-optics" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-laser-prism-optics)" stroke="url(#acc-laser-prism-optics)" stroke-width="10"/>
+  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
+  <circle cx="256" cy="256" r="196" fill="url(#glow-laser-prism-optics)"/>
+  
+      <path d="M88 350 L246 350 L246 154 L392 154" fill="none" stroke="#10b981" stroke-width="24" stroke-opacity="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M88 350 L246 350 L246 154 L392 154" fill="none" stroke="#6ee7b7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="204" y1="392" x2="288" y2="308" stroke="#38bdf8" stroke-width="18" stroke-linecap="round"/>
+      <line x1="204" y1="196" x2="288" y2="112" stroke="#38bdf8" stroke-width="18" stroke-linecap="round"/>
+      <circle cx="392" cy="154" r="34" fill="#10b981" stroke="#a7f3d0" stroke-width="10"/>
+      <circle cx="88" cy="350" r="22" fill="#34d399"/>
+    
+</svg>

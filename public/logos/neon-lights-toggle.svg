@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="neon-lights-toggle">
+  <defs>
+    <linearGradient id="bg-neon-lights-toggle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172038"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="acc-neon-lights-toggle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+    <radialGradient id="glow-neon-lights-toggle" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-neon-lights-toggle)" stroke="url(#acc-neon-lights-toggle)" stroke-width="10"/>
+  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
+  <circle cx="256" cy="256" r="196" fill="url(#glow-neon-lights-toggle)"/>
+  
+      <g transform="translate(106,106)">
+        <rect x="0" y="0" width="88" height="88" rx="20" fill="#1e293b" stroke="#334155" stroke-width="6"/>
+        <rect x="106" y="0" width="88" height="88" rx="20" fill="url(#acc-neon-lights-toggle)"/>
+        <rect x="212" y="0" width="88" height="88" rx="20" fill="#1e293b" stroke="#334155" stroke-width="6"/>
+        <rect x="0" y="106" width="88" height="88" rx="20" fill="url(#acc-neon-lights-toggle)"/>
+        <rect x="106" y="106" width="88" height="88" rx="20" fill="#fef08a" stroke="#f59e0b" stroke-width="8"/>
+        <rect x="212" y="106" width="88" height="88" rx="20" fill="url(#acc-neon-lights-toggle)"/>
+        <rect x="0" y="212" width="88" height="88" rx="20" fill="#1e293b" stroke="#334155" stroke-width="6"/>
+        <rect x="106" y="212" width="88" height="88" rx="20" fill="url(#acc-neon-lights-toggle)"/>
+        <rect x="212" y="212" width="88" height="88" rx="20" fill="#1e293b" stroke="#334155" stroke-width="6"/>
+      </g>
+    
+</svg>

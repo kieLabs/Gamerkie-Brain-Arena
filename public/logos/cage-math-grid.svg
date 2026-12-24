@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="cage-math-grid">
+  <defs>
+    <linearGradient id="bg-cage-math-grid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172038"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="acc-cage-math-grid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="glow-cage-math-grid" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-cage-math-grid)" stroke="url(#acc-cage-math-grid)" stroke-width="10"/>
+  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
+  <circle cx="256" cy="256" r="196" fill="url(#glow-cage-math-grid)"/>
+  
+      <rect x="104" y="104" width="304" height="304" rx="28" fill="#0f172a" stroke="url(#acc-cage-math-grid)" stroke-width="14"/>
+      <line x1="256" y1="104" x2="256" y2="408" stroke="#94a3b8" stroke-width="10"/>
+      <line x1="104" y1="256" x2="408" y2="256" stroke="#94a3b8" stroke-width="10"/>
+      <g fill="#4ade80" font-family="system-ui,sans-serif" font-weight="900" font-size="66" text-anchor="middle">
+        <text x="180" y="204">+</text>
+        <text x="332" y="204">−</text>
+        <text x="180" y="356">×</text>
+        <text x="332" y="356">÷</text>
+      </g>
+    
+</svg>

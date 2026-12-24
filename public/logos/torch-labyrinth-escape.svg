@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="torch-labyrinth-escape">
+  <defs>
+    <linearGradient id="bg-torch-labyrinth-escape" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172038"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="acc-torch-labyrinth-escape" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="glow-torch-labyrinth-escape" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-torch-labyrinth-escape)" stroke="url(#acc-torch-labyrinth-escape)" stroke-width="10"/>
+  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
+  <circle cx="256" cy="256" r="196" fill="url(#glow-torch-labyrinth-escape)"/>
+  
+      <g fill="none" stroke="#38bdf8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="104" y="104" width="304" height="304" rx="24"/>
+        <path d="M104 206 H256 V308 H330"/>
+        <path d="M256 104 V160 M330 206 V308 M180 308 V408"/>
+      </g>
+      <circle cx="164" cy="154" r="24" fill="#fde047" stroke="#f59e0b" stroke-width="8"/>
+      <rect x="336" y="336" width="44" height="44" rx="10" fill="#22c55e"/>
+    
+</svg>
