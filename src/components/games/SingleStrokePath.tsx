@@ -94,8 +94,100 @@ const LEVELS: GraphLevel[] = [
   },
 ];
 
+function mulberry32(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 function edgeKey(a: number, b: number): string {
   return a < b ? `${a}-${b}` : `${b}-${a}`;
+}
+
+function generateProceduralGraph(levelNum: number): GraphLevel {
+  const rng = mulberry32(levelNum * 2654435761 + 97);
+  const n = Math.min(11, 6 + ((levelNum - 13) % 6));
+  const hasCenter = levelNum % 2 === 1 && n >= 7;
+  const ringN = hasCenter ? n - 1 : n;
+
+  const nodes: [number, number][] = [];
+  for (let i = 0; i < ringN; i++) {
+    const ang = -Math.PI / 2 + (2 * Math.PI * i) / ringN;
+    const rad = i % 2 === 0 || ringN < 8 ? 38 : 34;
+    nodes.push([
+      Math.round(50 + rad * Math.cos(ang)),
+      Math.round(50 + rad * Math.sin(ang)),
+    ]);
+  }
+  if (hasCenter) nodes.push([50, 50]);
+
+  const edgeMap = new Map<string, [number, number]>();
+  const addEdge = (u: number, v: number) => {
+    if (u === v) return false;
+    const k = edgeKey(u, v);
+    if (edgeMap.has(k)) return false;
+    edgeMap.set(k, u < v ? [u, v] : [v, u]);
+    return true;
+  };
+
+  // Start with closed outer cycle (all even degrees = 2)
+  for (let i = 0; i < ringN; i++) {
+    addEdge(i, (i + 1) % ringN);
+  }
+
+  // Add disjoint triangles (3-cycles) to preserve 100% even vertex parity
+  const targetTriangles = Math.min(5, 2 + Math.floor((levelNum - 12) / 4));
+  let addedTri = 0;
+  for (let tries = 0; tries < 90 && addedTri < targetTriangles; tries++) {
+    const a = Math.floor(rng() * n);
+    const b = Math.floor(rng() * n);
+    const c = Math.floor(rng() * n);
+    if (a === b || b === c || a === c) continue;
+    if (!edgeMap.has(edgeKey(a, b)) && !edgeMap.has(edgeKey(b, c)) && !edgeMap.has(edgeKey(a, c))) {
+      addEdge(a, b);
+      addEdge(b, c);
+      addEdge(a, c);
+      addedTri++;
+    }
+  }
+
+  // Ensure center vertex is connected while preserving even parity
+  if (hasCenter) {
+    const cId = n - 1;
+    const centerUsed = Array.from(edgeMap.values()).some(([u, v]) => u === cId || v === cId);
+    if (!centerUsed) {
+      edgeMap.delete(edgeKey(0, 1));
+      addEdge(0, cId);
+      addEdge(1, cId);
+    }
+  }
+
+  // Add 1 extra valid chord on 2/3 of levels for open Eulerian path (2 odd vertices)
+  if (levelNum % 3 !== 0) {
+    for (let tries = 0; tries < 40; tries++) {
+      const u = Math.floor(rng() * n);
+      const v = Math.floor(rng() * n);
+      if (u !== v && !edgeMap.has(edgeKey(u, v))) {
+        addEdge(u, v);
+        break;
+      }
+    }
+  }
+
+  return {
+    name: `Infinite Constellation #${levelNum}`,
+    nodes,
+    edges: Array.from(edgeMap.values()),
+  };
+}
+
+function getLevelByNumber(levelNum: number): GraphLevel {
+  if (levelNum <= LEVELS.length) return LEVELS[levelNum - 1];
+  return generateProceduralGraph(levelNum);
 }
 
 function solveEulerianPath(level: GraphLevel): number[] {
@@ -133,20 +225,20 @@ function solveEulerianPath(level: GraphLevel): number[] {
 }
 
 export default function SingleStrokePath({ onScore }: GameComponentProps) {
-  const [levelIdx, setLevelIdx] = useState(0);
+  const [levelNum, setLevelNum] = useState(1);
   const [path, setPath] = useState<number[]>([]);
   const [usedEdges, setUsedEdges] = useState<string[]>([]);
   const [hintNode, setHintNode] = useState<number | null>(null);
   const [solved, setSolved] = useState(false);
 
-  const level = LEVELS[levelIdx];
+  const level = useMemo(() => getLevelByNumber(levelNum), [levelNum]);
   const solutionPath = useMemo(() => solveEulerianPath(level), [level]);
 
   const edgeSet = useMemo(() => new Set(level.edges.map(([a, b]) => edgeKey(a, b))), [level]);
   const usedSet = useMemo(() => new Set(usedEdges), [usedEdges]);
 
-  const loadLevel = (idx: number) => {
-    setLevelIdx(idx);
+  const loadLevel = (nextNum: number) => {
+    setLevelNum(Math.max(1, nextNum));
     setPath([]);
     setUsedEdges([]);
     setHintNode(null);
@@ -181,8 +273,8 @@ export default function SingleStrokePath({ onScore }: GameComponentProps) {
     if (nextEdges.length === level.edges.length) {
       setSolved(true);
       soundEngine.play('win');
-      const score = (levelIdx + 1) * 120 + level.edges.length * 15;
-      onScore?.(score, 30 + levelIdx * 5);
+      const score = levelNum * 120 + level.edges.length * 15;
+      onScore?.(score, 30 + Math.min(80, levelNum * 4));
     } else {
       soundEngine.play('pop');
     }
@@ -224,7 +316,7 @@ export default function SingleStrokePath({ onScore }: GameComponentProps) {
       <div className="g-hud">
         <div className="g-stats">
           <span>
-            Level: <strong>{levelIdx + 1}/{LEVELS.length} ({level.name})</strong>
+            Level: <strong>#{levelNum} / ∞ ({level.name})</strong>
           </span>
           <span>
             Lines: <strong>{usedEdges.length}/{level.edges.length}</strong>
@@ -235,16 +327,17 @@ export default function SingleStrokePath({ onScore }: GameComponentProps) {
           <button
             type="button"
             className="g-btn"
-            onClick={() => loadLevel((levelIdx - 1 + LEVELS.length) % LEVELS.length)}
+            disabled={levelNum <= 1}
+            onClick={() => loadLevel(levelNum - 1)}
           >
             ← Prev
           </button>
           <button
             type="button"
             className="g-btn"
-            onClick={() => loadLevel((levelIdx + 1) % LEVELS.length)}
+            onClick={() => loadLevel(levelNum + 1)}
           >
-            Next →
+            Next Level →
           </button>
         </div>
       </div>
@@ -256,21 +349,21 @@ export default function SingleStrokePath({ onScore }: GameComponentProps) {
         <button type="button" className="g-btn" onClick={handleHint}>
           💡 Hint
         </button>
-        <button type="button" className="g-btn" onClick={() => loadLevel(levelIdx)}>
+        <button type="button" className="g-btn" onClick={() => loadLevel(levelNum)}>
           ↻ Reset Shape
         </button>
       </div>
 
       {solved && (
         <div className="g-banner win">
-          Single Stroke Mastered!{' '}
+          Level #{levelNum} Single Stroke Mastered!{' '}
           <button
             type="button"
             className="g-btn primary"
             style={{ marginLeft: 10 }}
-            onClick={() => loadLevel((levelIdx + 1) % LEVELS.length)}
+            onClick={() => loadLevel(levelNum + 1)}
           >
-            Next Level →
+            Play Level #{levelNum + 1} →
           </button>
         </div>
       )}

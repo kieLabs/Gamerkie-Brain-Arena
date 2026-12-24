@@ -13,40 +13,26 @@ interface FracCard {
   expr: string;
 }
 
-const DECKS: number[][] = [
-  [3, 3, 8, 8],
-  [1, 3, 4, 6],
-  [4, 4, 7, 7],
-  [2, 3, 4, 6],
-  [1, 5, 5, 5],
-  [3, 4, 5, 6],
-  [2, 2, 6, 8],
-  [4, 6, 8, 8],
-  [2, 5, 7, 8],
-  [1, 2, 7, 7],
-  [3, 3, 7, 7],
-  [5, 6, 6, 8],
-  [1, 4, 5, 6],
-  [2, 4, 6, 8],
-  [3, 6, 6, 9],
-  [2, 3, 5, 7],
-  [4, 5, 6, 9],
-  [1, 6, 8, 9],
-  [2, 6, 7, 9],
-  [3, 5, 7, 9],
-  [4, 4, 8, 9],
-  [2, 7, 8, 9],
-  [3, 4, 7, 8],
-  [5, 5, 7, 8],
-  [1, 3, 8, 9],
-  [2, 4, 7, 9],
-  [3, 5, 6, 8],
-  [4, 6, 7, 9],
-  [1, 2, 6, 9],
-  [3, 3, 6, 6],
-  [2, 5, 6, 9],
-  [4, 5, 7, 8],
+const CLASSIC_DECKS: number[][] = [
+  [3, 3, 8, 8], [1, 3, 4, 6], [4, 4, 7, 7], [2, 3, 4, 6],
+  [1, 5, 5, 5], [3, 4, 5, 6], [2, 2, 6, 8], [4, 6, 8, 8],
+  [2, 5, 7, 8], [1, 2, 7, 7], [3, 3, 7, 7], [5, 6, 6, 8],
+  [1, 4, 5, 6], [2, 4, 6, 8], [3, 6, 6, 9], [2, 3, 5, 7],
+  [4, 5, 6, 9], [1, 6, 8, 9], [2, 6, 7, 9], [3, 5, 7, 9],
+  [4, 4, 8, 9], [2, 7, 8, 9], [3, 4, 7, 8], [5, 5, 7, 8],
+  [1, 3, 8, 9], [2, 4, 7, 9], [3, 5, 6, 8], [4, 6, 7, 9],
+  [1, 2, 6, 9], [3, 3, 6, 6], [2, 5, 6, 9], [4, 5, 7, 8],
 ];
+
+function mulberry32(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 function gcd(a: number, b: number): number {
   let x = Math.abs(a);
@@ -130,13 +116,30 @@ function solve24(nums: number[]): string | null {
   return dfs(initial);
 }
 
+function getDeckForLevel(levelNum: number): number[] {
+  if (levelNum <= CLASSIC_DECKS.length) return CLASSIC_DECKS[levelNum - 1];
+  const rng = mulberry32(levelNum * 2654435761 + 555);
+  const maxCard = levelNum < 50 ? 10 : 13;
+  for (let tries = 0; tries < 60; tries++) {
+    const nums = [
+      1 + Math.floor(rng() * maxCard),
+      1 + Math.floor(rng() * maxCard),
+      1 + Math.floor(rng() * maxCard),
+      1 + Math.floor(rng() * maxCard),
+    ].sort((a, b) => a - b);
+    if (solve24(nums) !== null) return nums;
+  }
+  return CLASSIC_DECKS[(levelNum - 1) % CLASSIC_DECKS.length];
+}
+
 function toInitialCards(nums: number[]): FracCard[] {
   return nums.map((n, i) => ({ id: `c-${i}`, num: n, den: 1, expr: String(n) }));
 }
 
 export default function Target24Solver({ onScore }: GameComponentProps) {
-  const [deckIdx, setDeckIdx] = useState(0);
-  const [cards, setCards] = useState<FracCard[]>(() => toInitialCards(DECKS[0]));
+  const [levelNum, setLevelNum] = useState(1);
+  const currentDeck = useMemo(() => getDeckForLevel(levelNum), [levelNum]);
+  const [cards, setCards] = useState<FracCard[]>(() => toInitialCards(CLASSIC_DECKS[0]));
   const [history, setHistory] = useState<FracCard[][]>([]);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [selectedOp, setSelectedOp] = useState<MathOp | null>(null);
@@ -145,13 +148,13 @@ export default function Target24Solver({ onScore }: GameComponentProps) {
   const [hintText, setHintText] = useState<string | null>(null);
   const [status, setStatus] = useState<'playing' | 'won' | 'miss'>('playing');
 
-  const currentDeck = DECKS[deckIdx];
   const sampleSolution = useMemo(() => solve24(currentDeck), [currentDeck]);
 
-  const loadDeck = (nextIdx: number, resetStreak = false) => {
-    const idx = ((nextIdx % DECKS.length) + DECKS.length) % DECKS.length;
-    setDeckIdx(idx);
-    setCards(toInitialCards(DECKS[idx]));
+  const loadLevel = (nextNum: number, resetStreak = false) => {
+    const safe = Math.max(1, nextNum);
+    const nextDeck = getDeckForLevel(safe);
+    setLevelNum(safe);
+    setCards(toInitialCards(nextDeck));
     setHistory([]);
     setSelectedIdx(null);
     setSelectedOp(null);
@@ -204,7 +207,7 @@ export default function Target24Solver({ onScore }: GameComponentProps) {
         setStatus('won');
         soundEngine.play('win');
         const score = nextSolved * 120 + nextStreak * 40 - (hintText ? 50 : 0);
-        onScore?.(Math.max(80, score), 30 + nextStreak * 6);
+        onScore?.(Math.max(80, score), 30 + Math.min(70, nextStreak * 6));
       } else {
         setStatus('miss');
         soundEngine.play('error');
@@ -239,7 +242,7 @@ export default function Target24Solver({ onScore }: GameComponentProps) {
       <div className="g-hud">
         <div className="g-stats">
           <span>
-            Deck: <strong>#{deckIdx + 1}/{DECKS.length}</strong>
+            Level: <strong>#{levelNum} / ∞</strong>
           </span>
           <span>
             Solved: <strong>{solvedCount}</strong>
@@ -250,11 +253,14 @@ export default function Target24Solver({ onScore }: GameComponentProps) {
         </div>
 
         <div className="g-controls">
+          <button type="button" className="g-btn" disabled={levelNum <= 1} onClick={() => loadLevel(levelNum - 1, false)}>
+            ← Prev
+          </button>
           <button type="button" className="g-btn" onClick={handleUndo} disabled={!history.length || status === 'won'}>
             ↶ Undo
           </button>
           <button type="button" className="g-btn" onClick={handleResetCards}>
-            ↻ Reset Cards
+            ↻ Reset
           </button>
           <button
             type="button"
@@ -266,29 +272,29 @@ export default function Target24Solver({ onScore }: GameComponentProps) {
           >
             💡 Solution
           </button>
-          <button type="button" className="g-btn" onClick={() => loadDeck(deckIdx + 1, true)}>
-            Skip →
+          <button type="button" className="g-btn" onClick={() => loadLevel(levelNum + 1, true)}>
+            Next →
           </button>
         </div>
       </div>
 
       {status === 'won' && (
         <div className="g-banner win">
-          Exact 24 Reached! {cards[0]?.expr} = 24{' '}
+          Level #{levelNum} Exact 24 Reached! {cards[0]?.expr} = 24{' '}
           <button
             type="button"
             className="g-btn primary"
             style={{ marginLeft: 10 }}
-            onClick={() => loadDeck(deckIdx + 1, false)}
+            onClick={() => loadLevel(levelNum + 1, false)}
           >
-            Next Deck →
+            Next Level #{levelNum + 1} →
           </button>
         </div>
       )}
 
       {status === 'miss' && (
         <div className="g-banner lose">
-          Result was <strong>{cards[0] ? formatFrac(cards[0]) : ''}</strong> instead of 24. Tap Undo or Reset Cards to try another combination!
+          Result was <strong>{cards[0] ? formatFrac(cards[0]) : ''}</strong> instead of 24. Tap Undo or Reset to try another combination!
         </div>
       )}
 
@@ -386,7 +392,7 @@ export default function Target24Solver({ onScore }: GameComponentProps) {
       </div>
 
       <small style={{ color: '#94a3b8', textAlign: 'center' }}>
-        Tap Card 1 → Choose an operator (+, −, ×, ÷) → Tap Card 2 to merge them. Supports exact fractions automatically!
+        Tap Card 1 → Choose an operator (+, −, ×, ÷) → Tap Card 2 to merge them. Unlimited solver-verified levels!
       </small>
     </div>
   );

@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { soundEngine } from '@/lib/audio';
 import type { GameComponentProps } from '../GameLoader';
 
-type Dir = 0 | 1 | 2 | 3;
+type Dir = 0 | 1 | 2 | 3; // 0: Right, 1: Down, 2: Left, 3: Up
 type MirrorType = '/' | '\\';
 
 interface MirrorDef {
@@ -138,6 +138,16 @@ const LEVELS: LaserLevel[] = [
 const DR = [0, 1, 0, -1];
 const DC = [1, 0, -1, 0];
 
+function mulberry32(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 function reflect(dir: Dir, mirror: MirrorType): Dir {
   if (mirror === '/') {
     const map: Record<Dir, Dir> = { 0: 3, 3: 0, 1: 2, 2: 1 };
@@ -151,89 +161,273 @@ function posKey(r: number, c: number) {
   return `${r},${c}`;
 }
 
+function traceLaser(level: LaserLevel, mirrorStates: Record<string, MirrorType>) {
+  const wallSet = new Set(level.walls.map(([r, c]) => posKey(r, c)));
+  const targetSet = new Set(level.targets.map(([r, c]) => posKey(r, c)));
+  const hitTargets = new Set<string>();
+  const segments: { x1: number; y1: number; x2: number; y2: number }[] = [];
+
+  let r = level.emitter.r;
+  let c = level.emitter.c;
+  let dir: Dir = level.emitter.dir;
+  const visited = new Set<string>();
+
+  for (let step = 0; step < 96; step++) {
+    const stateKey = `${r},${c},${dir}`;
+    if (visited.has(stateKey)) break;
+    visited.add(stateKey);
+
+    const nr = r + DR[dir];
+    const nc = c + DC[dir];
+
+    if (nr < 0 || nr >= level.size || nc < 0 || nc >= level.size) {
+      segments.push({
+        x1: c + 0.5,
+        y1: r + 0.5,
+        x2: c + 0.5 + DC[dir] * 0.5,
+        y2: r + 0.5 + DR[dir] * 0.5,
+      });
+      break;
+    }
+
+    const nKey = posKey(nr, nc);
+    if (wallSet.has(nKey)) {
+      segments.push({
+        x1: c + 0.5,
+        y1: r + 0.5,
+        x2: c + 0.5 + DC[dir] * 0.5,
+        y2: r + 0.5 + DR[dir] * 0.5,
+      });
+      break;
+    }
+
+    segments.push({ x1: c + 0.5, y1: r + 0.5, x2: nc + 0.5, y2: nr + 0.5 });
+
+    if (targetSet.has(nKey)) hitTargets.add(nKey);
+    if (nr === level.emitter.r && nc === level.emitter.c) break;
+
+    const mirror = mirrorStates[nKey];
+    r = nr;
+    c = nc;
+    if (mirror) dir = reflect(dir, mirror);
+  }
+
+  const solved = level.targets.every(([tr, tc]) => hitTargets.has(posKey(tr, tc)));
+  return { segments, hitTargets, solved };
+}
+
+function generateProceduralLaserLevel(levelNum: number): LaserLevel {
+  const rng = mulberry32(levelNum * 1597334677 + 42);
+  const size = levelNum < 14 ? 6 : levelNum < 22 ? 7 : 8;
+  const targetMirrorCount = Math.min(8, 4 + Math.floor((levelNum - 9) / 3));
+
+  for (let attempt = 0; attempt < 90; attempt++) {
+    const side = Math.floor(rng() * 4);
+    let er = 0;
+    let ec = 0;
+    let edir: Dir = 0;
+    if (side === 0) {
+      er = 1 + Math.floor(rng() * (size - 2));
+      ec = 0;
+      edir = 0;
+    } else if (side === 1) {
+      er = 0;
+      ec = 1 + Math.floor(rng() * (size - 2));
+      edir = 1;
+    } else if (side === 2) {
+      er = 1 + Math.floor(rng() * (size - 2));
+      ec = size - 1;
+      edir = 2;
+    } else {
+      er = size - 1;
+      ec = 1 + Math.floor(rng() * (size - 2));
+      edir = 3;
+    }
+
+    let r = er;
+    let c = ec;
+    let d: Dir = edir;
+    const mirrorMap = new Map<string, MirrorDef>();
+    const beamCells = new Set<string>();
+    let ok = true;
+
+    for (let m = 0; m < targetMirrorCount; m++) {
+      const cands: { mr: number; mc: number; opts: { mt: MirrorType; nd: Dir }[] }[] = [];
+      let tr = r;
+      let tc = c;
+      for (let step = 1; step < size; step++) {
+        tr += DR[d];
+        tc += DC[d];
+        if (tr < 0 || tr >= size || tc < 0 || tc >= size) break;
+        if ((tr === er && tc === ec) || mirrorMap.has(posKey(tr, tc))) break;
+
+        const opts: { mt: MirrorType; nd: Dir }[] = [];
+        for (const mt of ['/', '\\'] as MirrorType[]) {
+          const nd = reflect(d, mt);
+          const nr1 = tr + DR[nd];
+          const nc1 = tc + DC[nd];
+          const nr2 = tr + 2 * DR[nd];
+          const nc2 = tc + 2 * DC[nd];
+          if (
+            nr1 >= 0 &&
+            nr1 < size &&
+            nc1 >= 0 &&
+            nc1 < size &&
+            !(nr1 === er && nc1 === ec) &&
+            !mirrorMap.has(posKey(nr1, nc1)) &&
+            nr2 >= 0 &&
+            nr2 < size &&
+            nc2 >= 0 &&
+            nc2 < size
+          ) {
+            opts.push({ mt, nd });
+          }
+        }
+        if (opts.length) cands.push({ mr: tr, mc: tc, opts });
+      }
+
+      if (!cands.length) {
+        ok = false;
+        break;
+      }
+
+      const pick = cands[Math.floor(rng() * cands.length)];
+      const opt = pick.opts[Math.floor(rng() * pick.opts.length)];
+
+      let cr = r + DR[d];
+      let cc = c + DC[d];
+      while (cr !== pick.mr || cc !== pick.mc) {
+        beamCells.add(posKey(cr, cc));
+        cr += DR[d];
+        cc += DC[d];
+      }
+
+      const flipped: MirrorType = opt.mt === '/' ? '\\' : '/';
+      mirrorMap.set(posKey(pick.mr, pick.mc), {
+        r: pick.mr,
+        c: pick.mc,
+        initial: rng() < 0.72 ? flipped : opt.mt,
+        solution: opt.mt,
+      });
+
+      r = pick.mr;
+      c = pick.mc;
+      d = opt.nd;
+    }
+
+    if (!ok || mirrorMap.size < 3) continue;
+
+    // Collect exit tail cells
+    const tail: [number, number][] = [];
+    let cr = r + DR[d];
+    let cc = c + DC[d];
+    while (
+      cr >= 0 &&
+      cr < size &&
+      cc >= 0 &&
+      cc < size &&
+      !(cr === er && cc === ec) &&
+      !mirrorMap.has(posKey(cr, cc))
+    ) {
+      tail.push([cr, cc]);
+      beamCells.add(posKey(cr, cc));
+      cr += DR[d];
+      cc += DC[d];
+    }
+
+    if (!tail.length) continue;
+
+    const availTargets = Array.from(beamCells)
+      .filter((k) => !mirrorMap.has(k) && k !== posKey(er, ec))
+      .map((k) => k.split(',').map(Number) as [number, number]);
+
+    if (availTargets.length < 2) continue;
+
+    const firstTarget = tail[Math.floor(rng() * tail.length)];
+    const rest = availTargets
+      .filter(([tr, tc]) => !(tr === firstTarget[0] && tc === firstTarget[1]))
+      .sort(() => rng() - 0.5);
+    const tCount = Math.min(availTargets.length, 3 + (levelNum % 3));
+    const targets: [number, number][] = [firstTarget, ...rest.slice(0, tCount - 1)];
+
+    // Add 3-5 decorative walls strictly outside the beam path
+    const walls: [number, number][] = [];
+    const wallCandidates: [number, number][] = [];
+    for (let wr = 0; wr < size; wr++) {
+      for (let wc = 0; wc < size; wc++) {
+        const k = posKey(wr, wc);
+        if (!beamCells.has(k) && !mirrorMap.has(k) && k !== posKey(er, ec)) {
+          wallCandidates.push([wr, wc]);
+        }
+      }
+    }
+    wallCandidates.sort(() => rng() - 0.5);
+    walls.push(...wallCandidates.slice(0, Math.min(5, wallCandidates.length)));
+
+    const mirrors = Array.from(mirrorMap.values());
+    // Ensure at least 2 mirrors are scrambled away from solution
+    if (mirrors.filter((m) => m.initial !== m.solution).length < 2) {
+      mirrors[0].initial = mirrors[0].solution === '/' ? '\\' : '/';
+      mirrors[mirrors.length - 1].initial = mirrors[mirrors.length - 1].solution === '/' ? '\\' : '/';
+    }
+
+    const candidate: LaserLevel = {
+      name: `Optics Lab #${levelNum}`,
+      size,
+      emitter: { r: er, c: ec, dir: edir },
+      targets,
+      walls,
+      mirrors,
+    };
+
+    const solState: Record<string, MirrorType> = {};
+    const initState: Record<string, MirrorType> = {};
+    mirrors.forEach((m) => {
+      solState[posKey(m.r, m.c)] = m.solution;
+      initState[posKey(m.r, m.c)] = m.initial;
+    });
+
+    if (traceLaser(candidate, solState).solved && !traceLaser(candidate, initState).solved) {
+      return candidate;
+    }
+  }
+
+  // Safe fallback
+  return { ...LEVELS[(levelNum - 1) % LEVELS.length], name: `Optics Lab #${levelNum}` };
+}
+
+function getLevelByNumber(levelNum: number): LaserLevel {
+  if (levelNum <= LEVELS.length) return LEVELS[levelNum - 1];
+  return generateProceduralLaserLevel(levelNum);
+}
+
+function initialMirrorMap(level: LaserLevel): Record<string, MirrorType> {
+  const map: Record<string, MirrorType> = {};
+  level.mirrors.forEach((m) => (map[posKey(m.r, m.c)] = m.initial));
+  return map;
+}
+
 export default function LaserPrismOptics({ onScore }: GameComponentProps) {
-  const [levelIdx, setLevelIdx] = useState(0);
-  const [mirrorStates, setMirrorStates] = useState<Record<string, MirrorType>>(() => {
-    const map: Record<string, MirrorType> = {};
-    LEVELS[0].mirrors.forEach((m) => (map[posKey(m.r, m.c)] = m.initial));
-    return map;
-  });
+  const [levelNum, setLevelNum] = useState(1);
+  const level = useMemo(() => getLevelByNumber(levelNum), [levelNum]);
+  const [mirrorStates, setMirrorStates] = useState<Record<string, MirrorType>>(() =>
+    initialMirrorMap(LEVELS[0])
+  );
   const [rotations, setRotations] = useState(0);
   const [hintKey, setHintKey] = useState<string | null>(null);
   const [awardedLevels, setAwardedLevels] = useState<Set<number>>(() => new Set());
 
-  const level = LEVELS[levelIdx];
-
-  const loadLevel = (idx: number) => {
-    const next = LEVELS[idx];
-    const map: Record<string, MirrorType> = {};
-    next.mirrors.forEach((m) => (map[posKey(m.r, m.c)] = m.initial));
-    setLevelIdx(idx);
-    setMirrorStates(map);
+  const loadLevel = (nextNum: number) => {
+    const safe = Math.max(1, nextNum);
+    const nextLvl = getLevelByNumber(safe);
+    setLevelNum(safe);
+    setMirrorStates(initialMirrorMap(nextLvl));
     setRotations(0);
     setHintKey(null);
     soundEngine.play('click');
   };
 
-  const trace = useMemo(() => {
-    const wallSet = new Set(level.walls.map(([r, c]) => posKey(r, c)));
-    const targetSet = new Set(level.targets.map(([r, c]) => posKey(r, c)));
-    const hitTargets = new Set<string>();
-    const segments: { x1: number; y1: number; x2: number; y2: number }[] = [];
-
-    let r = level.emitter.r;
-    let c = level.emitter.c;
-    let dir: Dir = level.emitter.dir;
-    const visited = new Set<string>();
-
-    for (let step = 0; step < 80; step++) {
-      const stateKey = `${r},${c},${dir}`;
-      if (visited.has(stateKey)) break;
-      visited.add(stateKey);
-
-      const nr = r + DR[dir];
-      const nc = c + DC[dir];
-
-      if (nr < 0 || nr >= level.size || nc < 0 || nc >= level.size) {
-        segments.push({
-          x1: c + 0.5,
-          y1: r + 0.5,
-          x2: c + 0.5 + DC[dir] * 0.5,
-          y2: r + 0.5 + DR[dir] * 0.5,
-        });
-        break;
-      }
-
-      const nKey = posKey(nr, nc);
-      if (wallSet.has(nKey)) {
-        segments.push({
-          x1: c + 0.5,
-          y1: r + 0.5,
-          x2: c + 0.5 + DC[dir] * 0.5,
-          y2: r + 0.5 + DR[dir] * 0.5,
-        });
-        break;
-      }
-
-      segments.push({ x1: c + 0.5, y1: r + 0.5, x2: nc + 0.5, y2: nr + 0.5 });
-
-      if (targetSet.has(nKey)) {
-        hitTargets.add(nKey);
-      }
-
-      if (nr === level.emitter.r && nc === level.emitter.c) break;
-
-      const mirror = mirrorStates[nKey];
-      r = nr;
-      c = nc;
-      if (mirror) {
-        dir = reflect(dir, mirror);
-      }
-    }
-
-    const solved = level.targets.every(([tr, tc]) => hitTargets.has(posKey(tr, tc)));
-    return { segments, hitTargets, solved };
-  }, [level, mirrorStates]);
+  const trace = useMemo(() => traceLaser(level, mirrorStates), [level, mirrorStates]);
 
   const handleMirrorTap = (r: number, c: number) => {
     const key = posKey(r, c);
@@ -247,13 +441,12 @@ export default function LaserPrismOptics({ onScore }: GameComponentProps) {
     setMirrorStates(nextMap);
     setRotations(nextRot);
 
-    const allCorrect = level.mirrors.every((m) => nextMap[posKey(m.r, m.c)] === m.solution);
-    if (allCorrect) {
+    if (traceLaser(level, nextMap).solved) {
       soundEngine.play('win');
-      if (!awardedLevels.has(levelIdx)) {
-        setAwardedLevels((prev) => new Set(prev).add(levelIdx));
-        const score = Math.max(150, (levelIdx + 1) * 180 - Math.max(0, nextRot - level.mirrors.length) * 15);
-        onScore?.(score, 30 + levelIdx * 6);
+      if (!awardedLevels.has(levelNum)) {
+        setAwardedLevels((prev) => new Set(prev).add(levelNum));
+        const score = Math.max(150, levelNum * 160 - Math.max(0, nextRot - level.mirrors.length) * 15);
+        onScore?.(score, 30 + Math.min(80, levelNum * 5));
       }
     } else {
       soundEngine.play('pop');
@@ -270,7 +463,6 @@ export default function LaserPrismOptics({ onScore }: GameComponentProps) {
 
   const wallSet = useMemo(() => new Set(level.walls.map(([r, c]) => posKey(r, c))), [level]);
   const targetSet = useMemo(() => new Set(level.targets.map(([r, c]) => posKey(r, c))), [level]);
-
   const arrowChar = ['→', '↓', '←', '↑'][level.emitter.dir];
 
   return (
@@ -278,7 +470,7 @@ export default function LaserPrismOptics({ onScore }: GameComponentProps) {
       <div className="g-hud">
         <div className="g-stats">
           <span>
-            Stage: <strong>{levelIdx + 1}/{LEVELS.length} ({level.name})</strong>
+            Stage: <strong>#{levelNum} / ∞ ({level.name})</strong>
           </span>
           <span>
             Cores Lit: <strong>{trace.hitTargets.size}/{level.targets.length}</strong>
@@ -292,16 +484,17 @@ export default function LaserPrismOptics({ onScore }: GameComponentProps) {
           <button
             type="button"
             className="g-btn"
-            onClick={() => loadLevel((levelIdx - 1 + LEVELS.length) % LEVELS.length)}
+            disabled={levelNum <= 1}
+            onClick={() => loadLevel(levelNum - 1)}
           >
             ← Prev
           </button>
           <button
             type="button"
             className="g-btn"
-            onClick={() => loadLevel((levelIdx + 1) % LEVELS.length)}
+            onClick={() => loadLevel(levelNum + 1)}
           >
-            Next →
+            Next Level →
           </button>
         </div>
       </div>
@@ -310,21 +503,21 @@ export default function LaserPrismOptics({ onScore }: GameComponentProps) {
         <button type="button" className="g-btn" onClick={handleHint}>
           💡 Mirror Hint
         </button>
-        <button type="button" className="g-btn" onClick={() => loadLevel(levelIdx)}>
+        <button type="button" className="g-btn" onClick={() => loadLevel(levelNum)}>
           ↻ Reset Optics
         </button>
       </div>
 
       {trace.solved && (
         <div className="g-banner win">
-          All Optical Cores Energized!{' '}
+          Stage #{levelNum} All Optical Cores Energized!{' '}
           <button
             type="button"
             className="g-btn primary"
             style={{ marginLeft: 10 }}
-            onClick={() => loadLevel((levelIdx + 1) % LEVELS.length)}
+            onClick={() => loadLevel(levelNum + 1)}
           >
-            Next Chamber →
+            Next Chamber #{levelNum + 1} →
           </button>
         </div>
       )}
@@ -405,7 +598,7 @@ export default function LaserPrismOptics({ onScore }: GameComponentProps) {
                   }}
                 >
                   {isEmitter && (
-                    <span style={{ color: '#34d399', fontWeight: 900, fontSize: '1.15rem' }}>
+                    <span style={{ color: '#34d399', fontWeight: 900, fontSize: '1.1rem' }}>
                       {arrowChar}
                     </span>
                   )}

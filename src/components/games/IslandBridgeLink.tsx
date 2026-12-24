@@ -135,8 +135,116 @@ interface Corridor {
   horizontal: boolean;
 }
 
+function mulberry32(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 function edgeKey(a: number, b: number) {
   return a < b ? `${a}-${b}` : `${b}-${a}`;
+}
+
+function generateProceduralHashi(levelNum: number): HashiLevel {
+  const rng = mulberry32(levelNum * 2246822519 + 13);
+  const size = levelNum < 12 ? 6 : levelNum < 20 ? 7 : 8;
+  const targetIslands = Math.min(18, 9 + Math.floor((levelNum - 7) / 2));
+
+  for (let attempt = 0; attempt < 50; attempt++) {
+    // 0 = empty, 1 = island, 2 = bridge corridor
+    const occ: number[][] = Array.from({ length: size }, () => Array(size).fill(0));
+    const r0 = Math.floor(rng() * size);
+    const c0 = Math.floor(rng() * size);
+    const islands: IslandPos[] = [{ id: 0, r: r0, c: c0 }];
+    const idAt = new Map<string, number>([[`${r0},${c0}`, 0]]);
+    occ[r0][c0] = 1;
+    const edgeMap = new Map<string, SolutionEdge>();
+
+    for (let iter = 0; iter < targetIslands * 20 && islands.length < targetIslands; iter++) {
+      const src = islands[Math.floor(rng() * islands.length)];
+      const dirs: [number, number][] = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+      dirs.sort(() => rng() - 0.5);
+
+      for (const [dr, dc] of dirs) {
+        const validDists: number[] = [];
+        for (let dist = 2; dist < size; dist++) {
+          const nr = src.r + dr * dist;
+          const nc = src.c + dc * dist;
+          if (nr < 0 || nr >= size || nc < 0 || nc >= size) break;
+          const ir = src.r + dr * (dist - 1);
+          const ic = src.c + dc * (dist - 1);
+          if (occ[ir][ic] !== 0) break;
+          if (occ[nr][nc] !== 0) break;
+          validDists.push(dist);
+        }
+
+        if (validDists.length) {
+          const dist = validDists[Math.floor(rng() * validDists.length)];
+          const nr = src.r + dr * dist;
+          const nc = src.c + dc * dist;
+          const newId = islands.length;
+          islands.push({ id: newId, r: nr, c: nc });
+          idAt.set(`${nr},${nc}`, newId);
+          occ[nr][nc] = 1;
+          for (let s = 1; s < dist; s++) {
+            occ[src.r + dr * s][src.c + dc * s] = 2;
+          }
+          const cnt: 1 | 2 = rng() < 0.5 ? 1 : 2;
+          edgeMap.set(edgeKey(src.id, newId), { a: src.id, b: newId, count: cnt });
+          break;
+        }
+      }
+    }
+
+    if (islands.length < Math.max(7, targetIslands - 3)) continue;
+
+    // Add extra non-crossing cycle bridges for richer network deduction
+    for (const isl of islands) {
+      for (const [dr, dc] of [[0, 1], [1, 0]] as [number, number][]) {
+        let nr = isl.r + dr;
+        let nc = isl.c + dc;
+        const lane: [number, number][] = [];
+        while (nr >= 0 && nr < size && nc >= 0 && nc < size) {
+          if (occ[nr][nc] === 1) {
+            const otherId = idAt.get(`${nr},${nc}`);
+            if (otherId !== undefined && lane.length >= 1) {
+              const k = edgeKey(isl.id, otherId);
+              if (!edgeMap.has(k) && rng() < 0.45) {
+                const cnt: 1 | 2 = rng() < 0.5 ? 1 : 2;
+                edgeMap.set(k, { a: isl.id, b: otherId, count: cnt });
+                lane.forEach(([pr, pc]) => (occ[pr][pc] = 2));
+              }
+            }
+            break;
+          } else if (occ[nr][nc] === 2) {
+            break;
+          } else {
+            lane.push([nr, nc]);
+          }
+          nr += dr;
+          nc += dc;
+        }
+      }
+    }
+
+    return {
+      name: `Infinite Sea #${levelNum}`,
+      size,
+      islands,
+      solution: Array.from(edgeMap.values()),
+    };
+  }
+
+  return { ...LEVELS[(levelNum - 1) % LEVELS.length], name: `Infinite Sea #${levelNum}` };
+}
+
+function getLevelByNumber(levelNum: number): HashiLevel {
+  if (levelNum <= LEVELS.length) return LEVELS[levelNum - 1];
+  return generateProceduralHashi(levelNum);
 }
 
 function corridorsCross(c1: Corridor, c2: Corridor): boolean {
@@ -151,13 +259,13 @@ function corridorsCross(c1: Corridor, c2: Corridor): boolean {
 }
 
 export default function IslandBridgeLink({ onScore }: GameComponentProps) {
-  const [levelIdx, setLevelIdx] = useState(0);
+  const [levelNum, setLevelNum] = useState(1);
   const [bridges, setBridges] = useState<Record<string, number>>({});
   const [selectedIsland, setSelectedIsland] = useState<number | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [solved, setSolved] = useState(false);
 
-  const level = LEVELS[levelIdx];
+  const level = useMemo(() => getLevelByNumber(levelNum), [levelNum]);
 
   const targets = useMemo(() => {
     const map: Record<number, number> = {};
@@ -208,8 +316,8 @@ export default function IslandBridgeLink({ onScore }: GameComponentProps) {
     return deg;
   }, [bridges, corridorMap, level.islands]);
 
-  const loadLevel = (idx: number) => {
-    setLevelIdx(idx);
+  const loadLevel = (nextNum: number) => {
+    setLevelNum(Math.max(1, nextNum));
     setBridges({});
     setSelectedIsland(null);
     setMessage(null);
@@ -259,8 +367,8 @@ export default function IslandBridgeLink({ onScore }: GameComponentProps) {
       setSolved(true);
       setMessage(null);
       soundEngine.play('win');
-      const score = (levelIdx + 1) * 200 + level.islands.length * 20;
-      onScore?.(score, 35 + levelIdx * 8);
+      const score = levelNum * 180 + level.islands.length * 20;
+      onScore?.(score, 35 + Math.min(85, levelNum * 6));
     } else {
       setMessage('All island counts match, but the islands must form ONE single connected network!');
       soundEngine.play('error');
@@ -346,7 +454,7 @@ export default function IslandBridgeLink({ onScore }: GameComponentProps) {
       <div className="g-hud">
         <div className="g-stats">
           <span>
-            Map: <strong>{levelIdx + 1}/{LEVELS.length} ({level.name})</strong>
+            Map: <strong>#{levelNum} / ∞ ({level.name})</strong>
           </span>
           <span>
             Islands: <strong>{level.islands.length}</strong>
@@ -357,16 +465,17 @@ export default function IslandBridgeLink({ onScore }: GameComponentProps) {
           <button
             type="button"
             className="g-btn"
-            onClick={() => loadLevel((levelIdx - 1 + LEVELS.length) % LEVELS.length)}
+            disabled={levelNum <= 1}
+            onClick={() => loadLevel(levelNum - 1)}
           >
             ← Prev
           </button>
           <button
             type="button"
             className="g-btn"
-            onClick={() => loadLevel((levelIdx + 1) % LEVELS.length)}
+            onClick={() => loadLevel(levelNum + 1)}
           >
-            Next →
+            Next Level →
           </button>
         </div>
       </div>
@@ -375,21 +484,21 @@ export default function IslandBridgeLink({ onScore }: GameComponentProps) {
         <button type="button" className="g-btn" onClick={handleHint}>
           💡 Bridge Hint
         </button>
-        <button type="button" className="g-btn" onClick={() => loadLevel(levelIdx)}>
+        <button type="button" className="g-btn" onClick={() => loadLevel(levelNum)}>
           ↻ Clear Bridges
         </button>
       </div>
 
       {solved && (
         <div className="g-banner win">
-          Archipelago Unified!{' '}
+          Map #{levelNum} Archipelago Unified!{' '}
           <button
             type="button"
             className="g-btn primary"
             style={{ marginLeft: 10 }}
-            onClick={() => loadLevel((levelIdx + 1) % LEVELS.length)}
+            onClick={() => loadLevel(levelNum + 1)}
           >
-            Next Map →
+            Next Map #{levelNum + 1} →
           </button>
         </div>
       )}

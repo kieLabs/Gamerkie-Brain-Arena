@@ -6,18 +6,22 @@ import type { GameComponentProps } from '../GameLoader';
 
 type ModeType = 'classic' | 'timed';
 
-const ROWS = 5;
-const COLS = 5;
-const TOTAL_CELLS = ROWS * COLS;
+function getGridSizeForCount(count: number): number {
+  if (count <= 16) return 5;
+  if (count <= 26) return 6;
+  return 7;
+}
 
-function generatePositions(count: number): Record<number, number> {
-  const pool = Array.from({ length: TOTAL_CELLS }, (_, i) => i);
+function generatePositions(count: number, gridSize: number): Record<number, number> {
+  const total = gridSize * gridSize;
+  const safeCount = Math.min(count, total);
+  const pool = Array.from({ length: total }, (_, i) => i);
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
   const map: Record<number, number> = {};
-  for (let n = 1; n <= count; n++) {
+  for (let n = 1; n <= safeCount; n++) {
     map[pool[n - 1]] = n;
   }
   return map;
@@ -25,6 +29,7 @@ function generatePositions(count: number): Record<number, number> {
 
 export default function FlashNumberRecall({ onScore }: GameComponentProps) {
   const [mode, setMode] = useState<ModeType>('classic');
+  const [level, setLevel] = useState(1);
   const [count, setCount] = useState(4);
   const [lives, setLives] = useState(3);
   const [phase, setPhase] = useState<'idle' | 'visible' | 'hidden' | 'round-win' | 'round-fail' | 'gameover'>('idle');
@@ -45,10 +50,14 @@ export default function FlashNumberRecall({ onScore }: GameComponentProps) {
 
   useEffect(() => () => clearTimer(), [clearTimer]);
 
+  const gridSize = getGridSizeForCount(count);
+  const totalCells = gridSize * gridSize;
+
   const startRound = useCallback(
     (numCount: number, activeMode: ModeType) => {
       clearTimer();
-      setPositions(generatePositions(numCount));
+      const gSize = getGridSizeForCount(numCount);
+      setPositions(generatePositions(numCount, gSize));
       setNextNum(1);
       setClearedNums(new Set());
       setWrongCell(null);
@@ -56,7 +65,7 @@ export default function FlashNumberRecall({ onScore }: GameComponentProps) {
       soundEngine.play('click');
 
       if (activeMode === 'timed') {
-        const previewMs = Math.min(3600, 1400 + numCount * 240);
+        const previewMs = Math.min(4800, 1400 + numCount * 220);
         timerRef.current = setTimeout(() => {
           setPhase('hidden');
           soundEngine.play('tick');
@@ -68,6 +77,7 @@ export default function FlashNumberRecall({ onScore }: GameComponentProps) {
 
   const startFreshSession = (nextMode: ModeType = mode) => {
     setMode(nextMode);
+    setLevel(1);
     setCount(4);
     setLives(3);
     setScore(0);
@@ -89,12 +99,12 @@ export default function FlashNumberRecall({ onScore }: GameComponentProps) {
       }
 
       if (val === count) {
-        const gained = count * (mode === 'timed' ? 55 : 45);
+        const gained = count * (mode === 'timed' ? 55 : 45) + level * 15;
         const nextTotal = score + gained;
         setScore(nextTotal);
         setPhase('round-win');
         soundEngine.play('win');
-        onScore?.(nextTotal, 20 + count * 4);
+        onScore?.(nextTotal, 20 + Math.min(80, count * 4));
       } else {
         setNextNum(val + 1);
         soundEngine.play('pop');
@@ -115,7 +125,10 @@ export default function FlashNumberRecall({ onScore }: GameComponentProps) {
   };
 
   const advanceAfterWin = () => {
-    const nextCount = Math.min(18, count + 1);
+    const nextLvl = level + 1;
+    // Scale continuously up to 42 tiles on 7x7, then keep infinite mastery levels with faster timed flashes
+    const nextCount = Math.min(42, count + 1);
+    setLevel(nextLvl);
     setCount(nextCount);
     startRound(nextCount, mode);
   };
@@ -128,6 +141,9 @@ export default function FlashNumberRecall({ onScore }: GameComponentProps) {
     <div className="g-wrap">
       <div className="g-hud">
         <div className="g-stats">
+          <span>
+            Level: <strong>#{level} / ∞</strong> ({gridSize}×{gridSize})
+          </span>
           <span>
             Numbers: <strong>{count}</strong>
           </span>
@@ -187,9 +203,9 @@ export default function FlashNumberRecall({ onScore }: GameComponentProps) {
 
       {phase === 'round-win' && (
         <div className="g-banner win">
-          Perfect Snapshot! {count} numbers recalled cleanly.{' '}
+          Level #{level} Cleared! {count} numbers recalled cleanly.{' '}
           <button type="button" className="g-btn primary" style={{ marginLeft: 10 }} onClick={advanceAfterWin}>
-            Next ({Math.min(18, count + 1)} Numbers) →
+            Play Level #{level + 1} ({Math.min(42, count + 1)} Numbers) →
           </button>
         </div>
       )}
@@ -198,14 +214,14 @@ export default function FlashNumberRecall({ onScore }: GameComponentProps) {
         <div className="g-banner lose">
           Out of order! Expected #{nextNum}. {lives} {lives === 1 ? 'life' : 'lives'} left.{' '}
           <button type="button" className="g-btn primary" style={{ marginLeft: 10 }} onClick={retryAfterFail}>
-            Retry {count} Numbers
+            Retry Level #{level}
           </button>
         </div>
       )}
 
       {phase === 'gameover' && (
         <div className="g-banner lose">
-          Session Complete — Reached {count} Numbers • Final Score: {score}.{' '}
+          Session Complete — Reached Level #{level} ({count} Numbers) • Final Score: {score}.{' '}
           <button type="button" className="g-btn primary" style={{ marginLeft: 10 }} onClick={() => startFreshSession(mode)}>
             ↻ Try Again
           </button>
@@ -217,11 +233,11 @@ export default function FlashNumberRecall({ onScore }: GameComponentProps) {
         aria-label="Flash Number Recall Grid"
         style={{
           display: 'grid',
-          gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))`,
-          gap: '8px',
+          gridTemplateColumns: `repeat(${gridSize}, minmax(0, 1fr))`,
+          gap: gridSize >= 7 ? '5px' : '8px',
           width: '100%',
-          maxWidth: '410px',
-          padding: '14px',
+          maxWidth: gridSize >= 7 ? '440px' : '410px',
+          padding: '12px',
           background: '#090d16',
           border: '1px solid #23304a',
           borderRadius: '16px',
@@ -229,7 +245,7 @@ export default function FlashNumberRecall({ onScore }: GameComponentProps) {
           touchAction: 'manipulation',
         }}
       >
-        {Array.from({ length: TOTAL_CELLS }, (_, idx) => {
+        {Array.from({ length: totalCells }, (_, idx) => {
           const val = positions[idx];
           const isCleared = val !== undefined && clearedNums.has(val);
           const isWrong = wrongCell === idx;
@@ -248,7 +264,7 @@ export default function FlashNumberRecall({ onScore }: GameComponentProps) {
               aria-label={showNumber ? `Number ${val}` : showMaskedBox ? 'Hidden number tile' : 'Empty'}
               style={{
                 aspectRatio: '1 / 1',
-                borderRadius: '10px',
+                borderRadius: gridSize >= 7 ? '7px' : '10px',
                 border: isWrong
                   ? '2px solid #ef4444'
                   : showMaskedBox
@@ -265,7 +281,7 @@ export default function FlashNumberRecall({ onScore }: GameComponentProps) {
                   : '#0b1120',
                 color: isWrong ? '#fecaca' : '#f8fafc',
                 fontWeight: 800,
-                fontSize: '1.35rem',
+                fontSize: gridSize >= 7 ? '0.98rem' : gridSize === 6 ? '1.15rem' : '1.35rem',
                 display: 'grid',
                 placeItems: 'center',
                 cursor: val && !isCleared && (phase === 'visible' || phase === 'hidden') ? 'pointer' : 'default',

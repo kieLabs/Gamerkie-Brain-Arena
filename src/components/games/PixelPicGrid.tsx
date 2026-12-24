@@ -23,21 +23,47 @@ const PRESETS: PresetPuzzle[] = [
   { name: 'Knight Shield', size: 7, rows: ['1111111', '1001001', '1011101', '1001001', '0101010', '0011100', '0001000'] },
 ];
 
-type CellState = 0 | 1 | 2;
+type CellState = 0 | 1 | 2; // 0 = empty, 1 = filled, 2 = marked X
+
+function mulberry32(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 function parsePreset(preset: PresetPuzzle): number[][] {
   return preset.rows.map((r) => r.split('').map((ch) => (ch === '1' ? 1 : 0)));
 }
 
-function generateRandomSolution(size: number): number[][] {
+function generateProceduralSolution(size: number, seed: number): number[][] {
+  const rng = mulberry32(seed);
+  const density = size <= 6 ? 0.56 : 0.54;
   const grid: number[][] = Array.from({ length: size }, () =>
-    Array.from({ length: size }, () => (Math.random() < 0.56 ? 1 : 0))
+    Array.from({ length: size }, () => (rng() < density ? 1 : 0))
   );
+  // Guarantee every row and column has at least one filled cell and isn't completely identical/trivial
   for (let i = 0; i < size; i++) {
-    if (!grid[i].includes(1)) grid[i][Math.floor(Math.random() * size)] = 1;
-    if (!grid.some((row) => row[i] === 1)) grid[Math.floor(Math.random() * size)][i] = 1;
+    if (!grid[i].includes(1)) grid[i][Math.floor(rng() * size)] = 1;
+    if (!grid.some((row) => row[i] === 1)) grid[Math.floor(rng() * size)][i] = 1;
   }
   return grid;
+}
+
+function buildLevelData(levelNum: number, extraSalt = 0): { title: string; solution: number[][] } {
+  if (levelNum <= PRESETS.length && extraSalt === 0) {
+    const p = PRESETS[levelNum - 1];
+    return { title: p.name, solution: parsePreset(p) };
+  }
+  const size = levelNum <= 15 ? 6 : levelNum <= 24 ? 7 : 8;
+  const seed = levelNum * 7919 + extraSalt * 104729 + 31337;
+  return {
+    title: `Infinite Matrix #${levelNum}`,
+    solution: generateProceduralSolution(size, seed),
+  };
 }
 
 function getLineClues(line: number[]): number[] {
@@ -59,8 +85,7 @@ function arraysEqual(a: number[], b: number[]): boolean {
 }
 
 export default function PixelPicGrid({ onScore }: GameComponentProps) {
-  const [levelIdx, setLevelIdx] = useState(0);
-  const [isCustomRandom, setIsCustomRandom] = useState(false);
+  const [levelNum, setLevelNum] = useState(1);
   const [title, setTitle] = useState(PRESETS[0].name);
   const [solution, setSolution] = useState<number[][]>(() => parsePreset(PRESETS[0]));
   const [board, setBoard] = useState<CellState[][]>(() =>
@@ -102,23 +127,22 @@ export default function PixelPicGrid({ onScore }: GameComponentProps) {
     [board, colClues, size]
   );
 
-  const loadPreset = (idx: number) => {
-    const p = PRESETS[idx];
-    setLevelIdx(idx);
-    setIsCustomRandom(false);
-    setTitle(p.name);
-    setSolution(parsePreset(p));
-    setBoard(Array.from({ length: p.size }, () => Array(p.size).fill(0)));
+  const loadLevel = (nextLevel: number, customSalt = 0) => {
+    const safeLvl = Math.max(1, nextLevel);
+    const data = buildLevelData(safeLvl, customSalt);
+    setLevelNum(safeLvl);
+    setTitle(data.title);
+    setSolution(data.solution);
+    setBoard(Array.from({ length: data.solution.length }, () => Array(data.solution.length).fill(0)));
     setHistory([]);
     setMistakes(0);
     setSolved(false);
     soundEngine.play('click');
   };
 
-  const loadRandom = (gridSize: number) => {
-    const sol = generateRandomSolution(gridSize);
-    setIsCustomRandom(true);
-    setTitle(`Infinite ${gridSize}×${gridSize}`);
+  const loadCustomGrid = (gridSize: number) => {
+    const sol = generateProceduralSolution(gridSize, Date.now() ^ Math.floor(Math.random() * 1e9));
+    setTitle(`Custom ${gridSize}×${gridSize}`);
     setSolution(sol);
     setBoard(Array.from({ length: gridSize }, () => Array(gridSize).fill(0)));
     setHistory([]);
@@ -144,7 +168,7 @@ export default function PixelPicGrid({ onScore }: GameComponentProps) {
     if (allRowsOk && allColsOk) {
       setSolved(true);
       soundEngine.play('win');
-      const score = Math.max(120, size * 100 - currentMistakes * 20);
+      const score = Math.max(120, size * 100 + levelNum * 15 - currentMistakes * 20);
       onScore?.(score, Math.round(score / 12));
     }
   };
@@ -205,6 +229,8 @@ export default function PixelPicGrid({ onScore }: GameComponentProps) {
     soundEngine.play('click');
   };
 
+  const cellPx = size >= 8 ? 34 : 40;
+
   return (
     <div
       className="g-wrap"
@@ -214,7 +240,7 @@ export default function PixelPicGrid({ onScore }: GameComponentProps) {
       <div className="g-hud">
         <div className="g-stats">
           <span>
-            Puzzle: <strong>{title}</strong>
+            Level: <strong>#{levelNum} / ∞ ({title})</strong>
           </span>
           <span>
             Grid: <strong>{size}×{size}</strong>
@@ -228,22 +254,23 @@ export default function PixelPicGrid({ onScore }: GameComponentProps) {
           <button
             type="button"
             className="g-btn"
-            onClick={() => loadPreset((levelIdx - 1 + PRESETS.length) % PRESETS.length)}
+            disabled={levelNum <= 1}
+            onClick={() => loadLevel(levelNum - 1)}
           >
             ← Prev
           </button>
           <button
             type="button"
             className="g-btn"
-            onClick={() => loadPreset((levelIdx + 1) % PRESETS.length)}
+            onClick={() => loadLevel(levelNum + 1)}
           >
-            Next ({levelIdx + 1}/{PRESETS.length}) →
+            Next Level →
           </button>
-          <button type="button" className="g-btn" onClick={() => loadRandom(6)}>
-            🎲 Random 6×6
+          <button type="button" className="g-btn" onClick={() => loadCustomGrid(6)}>
+            🎲 6×6
           </button>
-          <button type="button" className="g-btn" onClick={() => loadRandom(7)}>
-            🎲 Random 7×7
+          <button type="button" className="g-btn" onClick={() => loadCustomGrid(8)}>
+            🎲 8×8
           </button>
         </div>
       </div>
@@ -284,14 +311,14 @@ export default function PixelPicGrid({ onScore }: GameComponentProps) {
 
       {solved && (
         <div className="g-banner win">
-          Picture Revealed: <strong>{title}</strong>!{' '}
+          Level #{levelNum} Revealed: <strong>{title}</strong>!{' '}
           <button
             type="button"
             className="g-btn primary"
             style={{ marginLeft: 10 }}
-            onClick={() => (isCustomRandom ? loadRandom(size) : loadPreset((levelIdx + 1) % PRESETS.length))}
+            onClick={() => loadLevel(levelNum + 1)}
           >
-            Play Next Puzzle →
+            Play Level #{levelNum + 1} →
           </button>
         </div>
       )}
@@ -303,7 +330,7 @@ export default function PixelPicGrid({ onScore }: GameComponentProps) {
           background: '#090d16',
           border: '1px solid #23304a',
           borderRadius: '14px',
-          padding: '14px',
+          padding: '12px',
           userSelect: 'none',
           touchAction: 'none',
         }}
@@ -311,7 +338,7 @@ export default function PixelPicGrid({ onScore }: GameComponentProps) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: `72px repeat(${size}, 40px)`,
+            gridTemplateColumns: `72px repeat(${size}, ${cellPx}px)`,
             gap: '4px',
             alignItems: 'center',
           }}
@@ -328,7 +355,7 @@ export default function PixelPicGrid({ onScore }: GameComponentProps) {
                 justifyContent: 'flex-end',
                 minHeight: '58px',
                 paddingBottom: '4px',
-                fontSize: '0.82rem',
+                fontSize: size >= 8 ? '0.74rem' : '0.82rem',
                 fontWeight: 700,
                 color: colDone[c] ? '#4ade80' : '#cbd5e1',
                 background: colDone[c] ? 'rgba(34,197,94,0.12)' : 'rgba(30,41,59,0.5)',
@@ -347,11 +374,11 @@ export default function PixelPicGrid({ onScore }: GameComponentProps) {
                 style={{
                   display: 'flex',
                   justifyContent: 'flex-end',
-                  gap: '6px',
-                  padding: '0 8px',
-                  height: '40px',
+                  gap: '5px',
+                  padding: '0 7px',
+                  height: `${cellPx}px`,
                   alignItems: 'center',
-                  fontSize: '0.82rem',
+                  fontSize: size >= 8 ? '0.74rem' : '0.82rem',
                   fontWeight: 700,
                   color: rowDone[r] ? '#4ade80' : '#cbd5e1',
                   background: rowDone[r] ? 'rgba(34,197,94,0.12)' : 'rgba(30,41,59,0.5)',
@@ -377,8 +404,8 @@ export default function PixelPicGrid({ onScore }: GameComponentProps) {
                   onContextMenu={(e) => e.preventDefault()}
                   aria-label={`Row ${r + 1} Column ${c + 1}`}
                   style={{
-                    width: '40px',
-                    height: '40px',
+                    width: `${cellPx}px`,
+                    height: `${cellPx}px`,
                     borderRadius: '6px',
                     border: val === 1 ? '1px solid #a78bfa' : '1px solid #334155',
                     background:
@@ -389,7 +416,7 @@ export default function PixelPicGrid({ onScore }: GameComponentProps) {
                         : '#1e293b',
                     color: '#ef4444',
                     fontWeight: 800,
-                    fontSize: '1rem',
+                    fontSize: '0.95rem',
                     cursor: solved ? 'default' : 'pointer',
                     padding: 0,
                   }}
