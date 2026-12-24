@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="anagram-word-twist">
+  <defs>
+    <linearGradient id="bg-anagram-word-twist" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172038"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="acc-anagram-word-twist" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d946ef"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="glow-anagram-word-twist" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#d946ef" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#d946ef" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-anagram-word-twist)" stroke="url(#acc-anagram-word-twist)" stroke-width="10"/>
+  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
+  <circle cx="256" cy="256" r="196" fill="url(#glow-anagram-word-twist)"/>
+  
+      <path d="M112 186 H364 L318 140" fill="none" stroke="#d946ef" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M400 326 H148 L194 372" fill="none" stroke="#38bdf8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="116" y="216" width="84" height="80" rx="18" fill="#1e293b" stroke="#d946ef" stroke-width="8"/>
+      <rect x="214" y="216" width="84" height="80" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="8"/>
+      <rect x="312" y="216" width="84" height="80" rx="18" fill="#1e293b" stroke="#a855f7" stroke-width="8"/>
+      <g fill="#f8fafc" font-family="system-ui,sans-serif" font-weight="900" font-size="48" text-anchor="middle">
+        <text x="158" y="273">W</text>
+        <text x="256" y="273">O</text>
+        <text x="354" y="273">R</text>
+      </g>
+    
+</svg>
