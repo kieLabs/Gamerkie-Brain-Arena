@@ -162,11 +162,18 @@ export default function BinaryGridLogic({ onScore }: GameComponentProps) {
     for (let r = 0; r < size; r++) {
       let zeros = 0;
       let ones = 0;
+      const rowDigits: number[] = [];
       for (let c = 0; c < size; c++) {
-        const v = board[r]?.[c];
+        const v: number | null = board[r]?.[c] ?? null;
         if (v === 0) zeros++;
         else if (v === 1) ones++;
-        if (c >= 2 && v !== null && v === board[r][c - 1] && v === board[r][c - 2]) {
+        if (v !== null) rowDigits.push(v);
+        if (
+          c >= 2 &&
+          v !== null &&
+          v === (board[r]?.[c - 1] ?? null) &&
+          v === (board[r]?.[c - 2] ?? null)
+        ) {
           bad.add(`${r},${c}`);
           bad.add(`${r},${c - 1}`);
           bad.add(`${r},${c - 2}`);
@@ -177,8 +184,8 @@ export default function BinaryGridLogic({ onScore }: GameComponentProps) {
         for (let c = 0; c < size; c++) bad.add(`${r},${c}`);
         msg = `Each row must hold exactly ${half} zeros and ${half} ones.`;
       }
-      if (zeros + ones === size) {
-        const k = board[r].join('');
+      if (rowDigits.length === size) {
+        const k = rowDigits.join('');
         fullRowMap.set(k, [...(fullRowMap.get(k) || []), r]);
       }
     }
@@ -198,11 +205,16 @@ export default function BinaryGridLogic({ onScore }: GameComponentProps) {
       let ones = 0;
       const colStr: number[] = [];
       for (let r = 0; r < size; r++) {
-        const v = board[r]?.[c];
+        const v: number | null = board[r]?.[c] ?? null;
         if (v === 0) zeros++;
         else if (v === 1) ones++;
         if (v !== null) colStr.push(v);
-        if (r >= 2 && v !== null && v === board[r - 1][c] && v === board[r - 2][c]) {
+        if (
+          r >= 2 &&
+          v !== null &&
+          v === (board[r - 1]?.[c] ?? null) &&
+          v === (board[r - 2]?.[c] ?? null)
+        ) {
           bad.add(`${r},${c}`);
           bad.add(`${r - 1},${c}`);
           bad.add(`${r - 2},${c}`);
