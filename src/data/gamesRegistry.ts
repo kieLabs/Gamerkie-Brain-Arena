@@ -21,7 +21,6 @@ export const CATEGORIES: { id: 'all' | GameCategory; label: string }[] = [
 ];
 
 export const GAMES_REGISTRY: GameMeta[] = [
-  // PART 2: Logic & Strategy (1-4)
   {
     slug: 'mine-grid-logic',
     title: 'Mine Grid Logic',
@@ -66,8 +65,6 @@ export const GAMES_REGISTRY: GameMeta[] = [
     skills: ['Systems Thinking', 'Reverse Planning', 'Minimal Moves'],
     part: 2,
   },
-
-  // PART 3: Logic & Strategy (5-8)
   {
     slug: 'laser-prism-optics',
     title: 'Laser Prism Optics',
@@ -112,8 +109,6 @@ export const GAMES_REGISTRY: GameMeta[] = [
     skills: ['Recursive Thinking', 'Move Optimization', 'Sequential Planning'],
     part: 3,
   },
-
-  // PART 4: Memory & Focus (9-13)
   {
     slug: 'quantum-card-match',
     title: 'Quantum Card Match',
@@ -169,8 +164,6 @@ export const GAMES_REGISTRY: GameMeta[] = [
     skills: ['Working Memory', 'Dual-Tasking', 'Fluid Intelligence'],
     part: 4,
   },
-
-  // PART 5: Math & IQ (14-18)
   {
     slug: 'cage-math-grid',
     title: 'Cage Math Grid',
@@ -226,8 +219,6 @@ export const GAMES_REGISTRY: GameMeta[] = [
     skills: ['Abstract Reasoning', 'Sequence Analysis', 'IQ Patterning'],
     part: 5,
   },
-
-  // PART 6: Word & Reflex (19-23)
   {
     slug: 'hidden-word-hunter',
     title: 'Hidden Word Hunter',
