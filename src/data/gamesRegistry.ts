@@ -9,11 +9,11 @@ export interface GameMeta {
   difficulty: 'Adaptive' | 'Easy to Expert' | 'Progressive' | 'Speed Challenge';
   accent: string;
   skills: string[];
-  part: 2 | 3 | 4 | 5 | 6;
+  part: 2 | 3 | 4 | 5 | 6 | 7 | 8;
 }
 
 export const CATEGORIES: { id: 'all' | GameCategory; label: string }[] = [
-  { id: 'all', label: 'All 23 Games' },
+  { id: 'all', label: 'All 33 Games' },
   { id: 'logic', label: 'Logic & Strategy' },
   { id: 'memory', label: 'Memory & Focus' },
   { id: 'math', label: 'Math & IQ' },
@@ -21,6 +21,7 @@ export const CATEGORIES: { id: 'all' | GameCategory; label: string }[] = [
 ];
 
 export const GAMES_REGISTRY: GameMeta[] = [
+  // PART 2: Logic & Strategy (1-4)
   {
     slug: 'mine-grid-logic',
     title: 'Mine Grid Logic',
@@ -65,6 +66,8 @@ export const GAMES_REGISTRY: GameMeta[] = [
     skills: ['Systems Thinking', 'Reverse Planning', 'Minimal Moves'],
     part: 2,
   },
+
+  // PART 3: Logic & Strategy (5-8)
   {
     slug: 'laser-prism-optics',
     title: 'Laser Prism Optics',
@@ -109,6 +112,8 @@ export const GAMES_REGISTRY: GameMeta[] = [
     skills: ['Recursive Thinking', 'Move Optimization', 'Sequential Planning'],
     part: 3,
   },
+
+  // PART 4: Memory & Focus (9-13)
   {
     slug: 'quantum-card-match',
     title: 'Quantum Card Match',
@@ -164,6 +169,8 @@ export const GAMES_REGISTRY: GameMeta[] = [
     skills: ['Working Memory', 'Dual-Tasking', 'Fluid Intelligence'],
     part: 4,
   },
+
+  // PART 5: Math & IQ (14-18)
   {
     slug: 'cage-math-grid',
     title: 'Cage Math Grid',
@@ -219,6 +226,8 @@ export const GAMES_REGISTRY: GameMeta[] = [
     skills: ['Abstract Reasoning', 'Sequence Analysis', 'IQ Patterning'],
     part: 5,
   },
+
+  // PART 6: Word & Reflex (19-23)
   {
     slug: 'hidden-word-hunter',
     title: 'Hidden Word Hunter',
@@ -273,6 +282,120 @@ export const GAMES_REGISTRY: GameMeta[] = [
     accent: '#f59e0b',
     skills: ['Spatial Orientation', 'Mental Mapping', 'Wayfinding'],
     part: 6,
+  },
+
+  // PART 7: 5 New Unlimited-Level Games (24-28)
+  {
+    slug: 'binary-grid-logic',
+    title: 'Binary Grid Logic',
+    tagline: 'Balance 0s and 1s across unlimited unique grids with no triples and no duplicate lines.',
+    category: 'logic',
+    categoryLabel: 'Logic & Strategy',
+    difficulty: 'Progressive',
+    accent: '#38bdf8',
+    skills: ['Boolean Logic', 'Parity Balancing', 'Pattern Deduction'],
+    part: 7,
+  },
+  {
+    slug: 'inequality-grid-logic',
+    title: 'Inequality Grid Logic',
+    tagline: 'Fill unique digits across unlimited Futoshiki matrices obeying every < and > sign.',
+    category: 'logic',
+    categoryLabel: 'Logic & Strategy',
+    difficulty: 'Progressive',
+    accent: '#f59e0b',
+    skills: ['Relational Logic', 'Latin Squares', 'Transitive Ordering'],
+    part: 7,
+  },
+  {
+    slug: 'crown-zone-logic',
+    title: 'Crown Zone Logic',
+    tagline: 'Place one crown in each row, column, and colored zone with no crowns ever touching.',
+    category: 'logic',
+    categoryLabel: 'Logic & Strategy',
+    difficulty: 'Progressive',
+    accent: '#a855f7',
+    skills: ['Zone Exclusion', 'Spatial Spacing', 'Constraint Logic'],
+    part: 7,
+  },
+  {
+    slug: 'neon-crate-push',
+    title: 'Neon Crate Push',
+    tagline: 'Push glowing energy crates onto docking pads across unlimited solvable warehouse rooms.',
+    category: 'logic',
+    categoryLabel: 'Logic & Strategy',
+    difficulty: 'Progressive',
+    accent: '#f59e0b',
+    skills: ['Spatial Planning', 'Deadlock Avoidance', 'Sequential Logic'],
+    part: 7,
+  },
+  {
+    slug: 'schulte-focus-grid',
+    title: 'Schulte Focus Grid',
+    tagline: 'Expand peripheral vision by clearing shuffled number grids rapidly in ascending and reverse order.',
+    category: 'memory',
+    categoryLabel: 'Memory & Focus',
+    difficulty: 'Adaptive',
+    accent: '#0ea5e9',
+    skills: ['Peripheral Vision', 'Selective Attention', 'Visual Speed'],
+    part: 7,
+  },
+
+  // PART 8: 5 New Unlimited-Level Games (29-33)
+  {
+    slug: 'route-path-recall',
+    title: 'Route Path Recall',
+    tagline: 'Watch glowing routes animate across expanding grids and retrace every turn from memory.',
+    category: 'memory',
+    categoryLabel: 'Memory & Focus',
+    difficulty: 'Progressive',
+    accent: '#14b8a6',
+    skills: ['Trajectory Memory', 'Spatial Sequencing', 'Step Recall'],
+    part: 8,
+  },
+  {
+    slug: 'reverse-echo-sequence',
+    title: 'Reverse Echo Sequence',
+    tagline: 'Memorize flashing digit streams and replay every single number in exact reverse order.',
+    category: 'memory',
+    categoryLabel: 'Memory & Focus',
+    difficulty: 'Adaptive',
+    accent: '#a855f7',
+    skills: ['Working Memory', 'Mental Reversal', 'Executive Control'],
+    part: 8,
+  },
+  {
+    slug: 'spot-the-shift',
+    title: 'Spot The Shift',
+    tagline: 'Detect subtle shape or color mutations across icon matrices after a split-second shutter flash.',
+    category: 'memory',
+    categoryLabel: 'Memory & Focus',
+    difficulty: 'Progressive',
+    accent: '#f43f5e',
+    skills: ['Change Detection', 'Visual Vigilance', 'Scene Memory'],
+    part: 8,
+  },
+  {
+    slug: 'crossmath-equation-grid',
+    title: 'CrossMath Equation Grid',
+    tagline: 'Drop missing numbers into intersecting horizontal and vertical equations across unlimited grids.',
+    category: 'math',
+    categoryLabel: 'Math & IQ',
+    difficulty: 'Progressive',
+    accent: '#22c55e',
+    skills: ['Intersecting Math', 'Mental Arithmetic', 'Factor Intuition'],
+    part: 8,
+  },
+  {
+    slug: 'mental-shape-rotation',
+    title: 'Mental Shape Rotation',
+    tagline: 'Identify true 90°, 180°, or 270° rotated figures while rejecting sneaky mirror-flipped decoys.',
+    category: 'math',
+    categoryLabel: 'Math & IQ',
+    difficulty: 'Progressive',
+    accent: '#6366f1',
+    skills: ['Spatial IQ', 'Mental Rotation', 'Chiral Recognition'],
+    part: 8,
   },
 ];
 
