@@ -184,7 +184,7 @@ export function GameShell({ game, guide }: GameShellProps) {
 
       <section className="related-section">
         <h2>More {game.categoryLabel} Games</h2>
-        <div className="arcade-grid grid-3x3">
+        <div className="arcade-grid related-grid">
           {relatedGames.map((rel) => (
             <Link key={rel.slug} href={`/games/${rel.slug}`} className="arcade-card" title={rel.title}>
               <div className="game-cover-wrap">
