@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="CROSSMATH EQUATIONS">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#08291d"/>
+<stop offset="100%" stop-color="#090d16"/>
+</linearGradient>
+<radialGradient id="gl" cx="50%" cy="44%" r="48%">
+<stop offset="0%" stop-color="#22c55e" stop-opacity=".42"/>
+<stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#22c55e"/>
+<stop offset="100%" stop-color="#f59e0b"/>
+</linearGradient>
+<linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#090d16" stop-opacity="0"/>
+<stop offset="55%" stop-color="#090d16" stop-opacity=".86"/>
+<stop offset="100%" stop-color="#050811" stop-opacity=".96"/>
+</linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="226" r="220" fill="url(#gl)"/>
+<g opacity=".12" stroke="#22c55e" stroke-width="1.5">
+<path d="M0 128H512M0 256H512M0 384H512M128 0V512M256 0V512M384 0V512"/>
+</g>
+<g transform="translate(76,78)" font-family="system-ui,sans-serif" font-weight="900" text-anchor="middle">
+<rect width="360" height="270" rx="22" fill="#0f172a" stroke="#22c55e" stroke-width="5"/>
+<g transform="translate(20,20)" font-size="36">
+<rect x="0" y="0" width="66" height="64" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="3.5"/><text x="33" y="45" fill="#7dd3fc">6</text>
+<text x="96" y="44" fill="#f59e0b">+</text>
+<rect x="126" y="0" width="66" height="64" rx="12" fill="#141c2e" stroke="#64748b" stroke-width="3" stroke-dasharray="7 5"/><text x="159" y="45" fill="#86efac">?</text>
+<text x="222" y="44" fill="#f59e0b">=</text>
+<rect x="252" y="0" width="66" height="64" rx="12" fill="#1e293b" stroke="#334155" stroke-width="3"/><text x="285" y="45" fill="#f8fafc">14</text>
+<text x="33" y="106" fill="#f59e0b">×</text><text x="159" y="106" fill="#f59e0b">−</text>
+<rect x="0" y="122" width="66" height="64" rx="12" fill="#1e293b" stroke="#334155" stroke-width="3"/><text x="33" y="167" fill="#f8fafc">3</text>
+<text x="96" y="166" fill="#f59e0b">+</text>
+<rect x="126" y="122" width="66" height="64" rx="12" fill="#1e293b" stroke="#334155" stroke-width="3"/><text x="159" y="167" fill="#f8fafc">5</text>
+<text x="222" y="166" fill="#f59e0b">=</text>
+<rect x="252" y="122" width="66" height="64" rx="12" fill="#064e3b" stroke="#22c55e" stroke-width="3.5"/><text x="285" y="167" fill="#bbf7d0">8</text>
+<text x="33" y="218" font-size="28" fill="#86efac">= 18</text><text x="159" y="218" font-size="28" fill="#86efac">= 3</text>
+</g>
+</g>
+<rect x="0" y="328" width="512" height="184" fill="url(#bt)"/>
+<rect x="116" y="18" width="280" height="36" rx="18" fill="#070c18" fill-opacity=".86" stroke="url(#ac)" stroke-width="2.5"/>
+<text x="256" y="42" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="18" letter-spacing="2.2" text-anchor="middle">GAMERKIE PRESENT</text>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" text-anchor="middle" stroke="#050811" stroke-linejoin="round" paint-order="stroke">
+<text x="256" y="428" font-size="46" stroke-width="12" fill="#86efac">CROSSMATH</text>
+<text x="256" y="476" font-size="44" stroke-width="11" fill="#fde047">EQUATIONS</text>
+</g>
+<rect x="6" y="6" width="500" height="500" rx="28" fill="none" stroke="url(#ac)" stroke-opacity=".55" stroke-width="5"/>
+</svg>
